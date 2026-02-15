@@ -1,0 +1,19 @@
+{
+  "name": "<%= projectName %>",
+  "version": "0.1.0",
+  "private": true,
+  "description": "<%= projectDescription %>",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "<%= runCmd %> --filter ./apps/* dev",
+    "build": "<%= runCmd %> --filter ./apps/* build",
+    "lint": "<%= runCmd %> --filter ./apps/* lint",
+    "dev:api": "<%= runCmd %> --filter ./apps/api dev",
+    "dev:web": "<%= runCmd %> --filter ./apps/web dev"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
