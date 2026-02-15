@@ -147,6 +147,7 @@ Use `--preset <nome>` pra criar projetos com configuracoes prontas:
 | `saas-multi-tenant` | NestJS + Next.js + PostgreSQL | SaaS B2B com isolamento por tenant |
 | `ecommerce` | NestJS + Next.js + PostgreSQL | Loja online com pagamentos e storage |
 | `api-platform` | Fastify + Next.js + PostgreSQL | API robusta com docs e monitoramento |
+| `realtime-app` | NestJS + Next.js + PostgreSQL | App com comunicacao em tempo real |
 | `minimal` | Express + Next.js + PostgreSQL | Minimo necessario pra comecar |
 
 ```bash
@@ -287,6 +288,35 @@ A Liz reescreve o arquivo principal do backend pra importar e conectar todos os 
 - **NestJS:** Todos os modules importados no `app.module.ts`
 - **Express:** Todas as rotas registradas no `app.ts`, conexoes no `index.ts`
 - **Fastify:** Todos os plugins registrados no `app.ts`, conexoes no `index.ts`
+
+## Documentacao
+
+O PlazerCLI tem um site de documentacao completo com 39 paginas cobrindo todas as features:
+
+- **[Documentacao Online](https://pablocarss.github.io/plazercli/)** — Site completo com Next.js
+
+### Rodar localmente
+
+```bash
+cd docs
+npm install
+npm run dev
+```
+
+### O que tem na documentacao
+
+| Categoria | Paginas |
+|-----------|---------|
+| Comecando | Introducao, Instalacao, Quick Start, CLI Flags, Presets, Arquitetura |
+| Stack | Frontend, Backend, Banco de Dados |
+| Autenticacao | Visao Geral, JWT, Magic Link, Google OAuth |
+| SaaS Features | RBAC, Organizations, Stripe Billing |
+| API Quality | Zod, Rate Limiting, Pino Logging, Swagger |
+| Infraestrutura | Redis, SMTP, MinIO, WebSockets, Filas, Multi-tenant, PM2 |
+| Extras | Tailwind CSS, CI/CD, i18n |
+| Integracoes | Visao Geral, ViaCEP, WhatsApp, Stripe, Mercado Pago, AbacatePay |
+| IA | Liz AI Agent |
+| Avancado | Docker, Variaveis de Ambiente |
 
 ## Desenvolvimento
 
