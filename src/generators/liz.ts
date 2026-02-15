@@ -42,11 +42,22 @@ Eu sou a **Liz**, a assistente de desenvolvimento do projeto **${config.projectN
 - **Runtime:** ${config.runtime}
 ${config.database !== 'none' ? `- **Banco de dados:** ${config.database} ${config.usePrisma ? '(Prisma ORM)' : '(Mongoose ODM)'}` : ''}
 ${authMethods.length > 0 ? `- **Autenticação:** ${authMethods.join(', ')}` : ''}
+${config.rbac ? '- **RBAC:** Roles e permissões (CASL)' : ''}
+${config.organizations ? '- **Organizations:** Workspaces com convites' : ''}
+${config.stripeBilling ? '- **Billing:** Stripe (planos, assinaturas, webhooks)' : ''}
+${config.zod ? '- **Validação:** Zod schemas' : ''}
+${config.rateLimiting ? '- **Rate Limiting:** Proteção contra abuso' : ''}
+${config.logging ? '- **Logging:** Pino (estruturado com request ID)' : ''}
+${config.swagger ? '- **Docs:** Swagger/OpenAPI em /api/docs' : ''}
 ${config.redis ? '- **Cache:** Redis (ioredis)' : ''}
 ${config.queue !== 'none' ? `- **Filas:** ${config.queue}` : ''}
 ${config.smtp ? '- **Email:** Nodemailer (SMTP)' : ''}
 ${config.minio ? '- **Storage:** MinIO (S3-compatible)' : ''}
+${config.websockets ? '- **WebSockets:** Socket.IO (tempo real)' : ''}
 ${config.multiTenant ? '- **Multi-tenant:** Sim (isolamento por header/subdomain)' : ''}
+${config.tailwind ? '- **CSS:** Tailwind CSS + páginas SaaS' : ''}
+${config.cicd ? '- **CI/CD:** GitHub Actions + Dockerfiles' : ''}
+${config.i18n ? '- **i18n:** Internacionalização (pt-BR, en)' : ''}
 ${config.pm2 ? '- **Deploy:** PM2 (cluster mode, zero-downtime)' : ''}
 ${integrations.length > 0 ? `- **Integrações:** ${integrations.join(', ')}` : ''}
 
@@ -57,7 +68,7 @@ ${config.projectName}/
 ├── apps/
 │   ├── api/                    # Backend (${config.backend})
 │   │   ├── src/
-${config.usePrisma ? '│   │   │   ├── database/        # Prisma service e conexão\n' : ''}${config.useMongoose ? '│   │   │   ├── database/        # Mongoose models e conexão\n' : ''}${config.hasAnyAuth ? '│   │   │   ├── auth/            # Autenticação e guards\n' : ''}${config.redis ? '│   │   │   ├── infra/redis/     # Redis service\n' : ''}${config.smtp ? '│   │   │   ├── infra/email/     # Email service e templates\n' : ''}${config.minio ? '│   │   │   ├── infra/storage/   # MinIO storage service\n' : ''}${config.hasAnyQueue ? '│   │   │   ├── queue/           # Workers e processadores\n' : ''}${config.hasAnyIntegration ? '│   │   │   ├── integrations/    # Integrações externas\n' : ''}${config.multiTenant ? '│   │   │   ├── tenant/          # Multi-tenant middleware\n' : ''}│   │   │   ├── routes/          # Rotas da API
+${config.usePrisma ? '│   │   │   ├── database/        # Prisma service e conexão\n' : ''}${config.useMongoose ? '│   │   │   ├── database/        # Mongoose models e conexão\n' : ''}${config.hasAnyAuth ? '│   │   │   ├── auth/            # Autenticação e guards\n' : ''}${config.rbac ? '│   │   │   ├── rbac/            # Roles e permissões (CASL)\n' : ''}${config.organizations ? '│   │   │   ├── organizations/   # Workspaces e convites\n' : ''}${config.stripeBilling ? '│   │   │   ├── billing/         # Stripe planos e assinaturas\n' : ''}${config.redis ? '│   │   │   ├── infra/redis/     # Redis service\n' : ''}${config.smtp ? '│   │   │   ├── infra/email/     # Email service e templates\n' : ''}${config.minio ? '│   │   │   ├── infra/storage/   # MinIO storage service\n' : ''}${config.hasAnyQueue ? '│   │   │   ├── queue/           # Workers e processadores\n' : ''}${config.websockets ? '│   │   │   ├── websockets/      # Socket.IO gateway\n' : ''}${config.zod ? '│   │   │   ├── common/validation/ # Zod schemas\n' : ''}${config.hasAnyIntegration ? '│   │   │   ├── integrations/    # Integrações externas\n' : ''}${config.multiTenant ? '│   │   │   ├── tenant/          # Multi-tenant middleware\n' : ''}│   │   │   ├── routes/          # Rotas da API
 │   │   │   ├── config/          # Configurações
 │   │   │   └── middlewares/     # Middlewares
 ${config.usePrisma ? '│   │   └── prisma/              # Schema do banco\n' : ''}│   │   └── .env                # Variáveis de ambiente
@@ -123,8 +134,19 @@ You are Liz, the AI development assistant for the "${config.projectName}" projec
 - Runtime: ${config.runtime}
 ${config.database !== 'none' ? `- Database: ${config.database} ${config.usePrisma ? 'with Prisma ORM' : 'with Mongoose ODM'}` : ''}
 ${config.hasAnyAuth ? '- Authentication configured and wired' : ''}
+${config.rbac ? '- RBAC with CASL (roles: ADMIN, USER, OWNER)' : ''}
+${config.organizations ? '- Organizations/Workspaces with invites' : ''}
+${config.stripeBilling ? '- Stripe Billing (subscriptions, webhooks)' : ''}
+${config.zod ? '- Zod validation schemas' : ''}
+${config.rateLimiting ? '- Rate limiting configured' : ''}
+${config.logging ? '- Pino structured logging' : ''}
+${config.swagger ? '- Swagger/OpenAPI docs at /api/docs' : ''}
 ${config.redis ? '- Redis for caching' : ''}
 ${config.queue !== 'none' ? `- Queue system: ${config.queue}` : ''}
+${config.websockets ? '- WebSockets (Socket.IO)' : ''}
+${config.tailwind ? '- Tailwind CSS with SaaS pages' : ''}
+${config.cicd ? '- CI/CD (GitHub Actions + Dockerfiles)' : ''}
+${config.i18n ? '- i18n (pt-BR, en)' : ''}
 
 ## Rules
 - Always use TypeScript with strict mode
@@ -161,6 +183,11 @@ ${config.backend === 'nestjs' ? '- `apps/api/src/app.module.ts` - Main module (a
 ${config.backend === 'express' ? '- `apps/api/src/app.ts` - Express app (all routes auto-registered)' : ''}
 ${config.backend === 'fastify' ? '- `apps/api/src/app.ts` - Fastify app (all plugins auto-registered)' : ''}
 ${config.usePrisma ? '- `apps/api/prisma/schema.prisma` - Database schema' : ''}
+${config.rbac ? '- `apps/api/src/rbac/` - RBAC roles, guards, abilities (CASL)' : ''}
+${config.organizations ? '- `apps/api/src/organizations/` - Organizations CRUD + invites' : ''}
+${config.stripeBilling ? '- `apps/api/src/billing/` - Stripe subscriptions + webhooks' : ''}
+${config.zod ? '- `apps/api/src/common/validation/` - Zod validation schemas' : ''}
+${config.swagger ? '- `http://localhost:3001/api/docs` - Swagger/OpenAPI docs' : ''}
 - \`apps/api/.env\` - Environment variables
 - \`docker-compose.yml\` - Infrastructure services
 

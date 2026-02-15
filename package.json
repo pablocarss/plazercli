@@ -1,10 +1,10 @@
 {
   "name": "plazercli",
-  "version": "1.0.0",
-  "description": "CLI para gerar projetos fullstack boilerplate prontos para uso",
+  "version": "2.0.0",
+  "description": "CLI para gerar projetos fullstack SaaS boilerplate prontos para producao",
   "type": "module",
   "bin": {
-    "plazercli": "./dist/index.js"
+    "plazercli": "dist/index.js"
   },
   "files": [
     "dist",
@@ -41,6 +41,7 @@
     "@types/ejs": "^3.1.5",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.10.0",
+    "@types/validate-npm-package-name": "^4.0.2",
     "tsup": "^8.3.5",
     "typescript": "^5.7.0"
   }

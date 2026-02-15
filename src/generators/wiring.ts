@@ -67,6 +67,37 @@ async function wireNestjs(config: ProjectConfig, apiDir: string): Promise<void> 
     modules.push('RabbitMQModule');
   }
 
+  // New v1.1+ modules
+  if (config.rbac) {
+    imports.push(`import { RbacModule } from './rbac/rbac.module';`);
+    modules.push('RbacModule');
+  }
+
+  if (config.organizations) {
+    imports.push(`import { OrganizationsModule } from './organizations/organizations.module';`);
+    modules.push('OrganizationsModule');
+  }
+
+  if (config.stripeBilling) {
+    imports.push(`import { BillingModule } from './billing/billing.module';`);
+    modules.push('BillingModule');
+  }
+
+  if (config.rateLimiting) {
+    imports.push(`import { ThrottleModule } from './common/throttle/throttle.module';`);
+    modules.push('ThrottleModule');
+  }
+
+  if (config.logging) {
+    imports.push(`import { LoggerModule } from './common/logger/logger.module';`);
+    modules.push('LoggerModule');
+  }
+
+  if (config.websockets) {
+    imports.push(`import { EventsModule } from './websockets/events.module';`);
+    modules.push('EventsModule');
+  }
+
   const content = `${imports.join('\n')}
 
 @Module({
@@ -80,12 +111,37 @@ export class AppModule {}
 `;
 
   await writeFile(path.join(apiDir, 'src', 'app.module.ts'), content);
+
+  // Wire swagger in main.ts if enabled
+  if (config.swagger) {
+    await writeFile(path.join(apiDir, 'src', 'main.ts'), `import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+${config.swagger ? `import { setupSwagger } from './common/swagger/swagger.config';` : ''}
+${config.logging ? `import { Logger } from 'nestjs-pino';` : ''}
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule${config.logging ? ', { bufferLogs: true }' : ''});
+${config.logging ? '  app.useLogger(app.get(Logger));' : ''}
+  app.enableCors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000' });
+  app.setGlobalPrefix('api');
+${config.swagger ? '  setupSwagger(app);' : ''}
+
+  const port = process.env.PORT || 3001;
+  await app.listen(port);
+  console.log(\`API rodando em http://localhost:\${port}\`);
+${config.swagger ? `  console.log(\`Docs em http://localhost:\${port}/api/docs\`);` : ''}
+}
+
+bootstrap();
+`);
+  }
 }
 
 async function wireExpress(config: ProjectConfig, apiDir: string): Promise<void> {
   const imports: string[] = [];
   const setupLines: string[] = [];
   const routeLines: string[] = [];
+  const middlewareLines: string[] = [];
 
   imports.push(`import express from 'express';`);
   imports.push(`import cors from 'cors';`);
@@ -94,9 +150,18 @@ async function wireExpress(config: ProjectConfig, apiDir: string): Promise<void>
   imports.push(`import { router } from './routes/index.js';`);
   imports.push(`import { errorHandler } from './middlewares/errorHandler.js';`);
 
+  if (config.logging) {
+    imports.push(`import { httpLogger } from './middlewares/logger.js';`);
+    middlewareLines.push(`app.use(httpLogger);`);
+  }
+
+  if (config.rateLimiting) {
+    imports.push(`import { globalLimiter } from './middlewares/rateLimiter.js';`);
+    middlewareLines.push(`app.use(globalLimiter);`);
+  }
+
   if (config.useMongoose) {
     imports.push(`import { connectDB } from './database/connection.js';`);
-    setupLines.push(`  // Conectar ao MongoDB`);
     setupLines.push(`  await connectDB();`);
   }
 
@@ -116,15 +181,25 @@ async function wireExpress(config: ProjectConfig, apiDir: string): Promise<void>
     imports.push(`import { googleRouter } from './auth/google.routes.js';`);
   }
 
+  if (config.organizations) {
+    imports.push(`import { organizationsRouter } from './organizations/organizations.routes.js';`);
+  }
+
+  if (config.stripeBilling) {
+    imports.push(`import { billingRouter } from './billing/billing.routes.js';`);
+  }
+
+  if (config.swagger) {
+    imports.push(`import { setupSwagger } from './config/swagger.js';`);
+  }
+
   if (config.queue === 'rabbitmq') {
     imports.push(`import { connectRabbitMQ } from './queue/rabbitmq.js';`);
-    setupLines.push(`  // Conectar ao RabbitMQ`);
     setupLines.push(`  await connectRabbitMQ();`);
   }
 
   if (config.minio) {
     imports.push(`import { initStorage } from './infra/storage/storage.js';`);
-    setupLines.push(`  // Inicializar MinIO storage`);
     setupLines.push(`  await initStorage();`);
   }
 
@@ -141,6 +216,12 @@ async function wireExpress(config: ProjectConfig, apiDir: string): Promise<void>
   if (config.auth.googleOAuth) {
     routeLines.push(`app.use('/api/auth/google', googleRouter);`);
   }
+  if (config.organizations) {
+    routeLines.push(`app.use('/api/organizations', organizationsRouter);`);
+  }
+  if (config.stripeBilling) {
+    routeLines.push(`app.use('/api/billing', billingRouter);`);
+  }
 
   const appContent = `${imports.join('\n')}
 
@@ -149,24 +230,30 @@ const app = express();
 app.use(helmet());
 app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
+${middlewareLines.length > 0 ? '\n' + middlewareLines.join('\n') : ''}
 
 ${routeLines.length > 0 ? '// Rotas auto-configuradas\n' + routeLines.join('\n') + '\n' : ''}
 app.use('/api', router);
 
+${config.swagger ? '// Swagger docs\nsetupSwagger(app);\n' : ''}
 app.use(errorHandler);
 
 export { app };
 `;
 
-  // Also rewrite index.ts with setup
   const indexContent = `import { app } from './app.js';
 import { config } from './config/index.js';
+${config.websockets ? `import { createServer } from 'http';\nimport { initSocket } from './websockets/socket.js';` : ''}
 
 async function start() {
 ${setupLines.length > 0 ? setupLines.join('\n') + '\n' : ''}
-  app.listen(config.port, () => {
-    console.log(\`🚀 API rodando em http://localhost:\${config.port}\`);
-  });
+${config.websockets ? `  const server = createServer(app);
+  initSocket(server);
+  server.listen(config.port, () => {
+    console.log(\`API rodando em http://localhost:\${config.port}\`);
+  });` : `  app.listen(config.port, () => {
+    console.log(\`API rodando em http://localhost:\${config.port}\`);
+  });`}
 }
 
 start().catch((err) => {
@@ -189,6 +276,16 @@ async function wireFastify(config: ProjectConfig, apiDir: string): Promise<void>
   imports.push(`import helmet from '@fastify/helmet';`);
   imports.push(`import { config } from './config/index.js';`);
   imports.push(`import { registerRoutes } from './routes/index.js';`);
+
+  if (config.rateLimiting) {
+    imports.push(`import rateLimitPlugin from './plugins/rateLimiter.js';`);
+    pluginLines.push(`  await app.register(rateLimitPlugin);`);
+  }
+
+  if (config.swagger) {
+    imports.push(`import swaggerPlugin from './plugins/swagger.js';`);
+    pluginLines.push(`  await app.register(swaggerPlugin);`);
+  }
 
   if (config.useMongoose) {
     imports.push(`import { connectDB } from './database/connection.js';`);
@@ -215,6 +312,16 @@ async function wireFastify(config: ProjectConfig, apiDir: string): Promise<void>
     pluginLines.push(`  await app.register(googleAuthRoutes);`);
   }
 
+  if (config.organizations) {
+    imports.push(`import { organizationsRoutes } from './organizations/organizations.routes.js';`);
+    pluginLines.push(`  await app.register(organizationsRoutes);`);
+  }
+
+  if (config.stripeBilling) {
+    imports.push(`import { billingRoutes } from './billing/billing.routes.js';`);
+    pluginLines.push(`  await app.register(billingRoutes);`);
+  }
+
   if (config.queue === 'rabbitmq') {
     imports.push(`import { connectRabbitMQ } from './queue/rabbitmq.js';`);
     setupLines.push(`  await connectRabbitMQ();`);
@@ -225,11 +332,18 @@ async function wireFastify(config: ProjectConfig, apiDir: string): Promise<void>
     setupLines.push(`  await initStorage();`);
   }
 
+  const loggerConfig = config.logging
+    ? `{
+    transport: config.nodeEnv === 'development' ? { target: 'pino-pretty', options: { colorize: true } } : undefined,
+    level: process.env.LOG_LEVEL || 'info',
+  }`
+    : `config.nodeEnv === 'development'`;
+
   const appContent = `${imports.join('\n')}
 
 export async function buildApp() {
   const app = Fastify({
-    logger: config.nodeEnv === 'development',
+    logger: ${loggerConfig},
   });
 
   await app.register(helmet);
@@ -244,13 +358,15 @@ ${pluginLines.length > 0 ? '  // Plugins auto-configurados\n' + pluginLines.join
 
   const indexContent = `import { buildApp } from './app.js';
 import { config } from './config/index.js';
+${config.websockets ? `import { initSocket } from './websockets/socket.js';` : ''}
 
 async function start() {
 ${setupLines.length > 0 ? setupLines.join('\n') + '\n' : ''}
   const app = await buildApp();
 
   await app.listen({ port: config.port, host: config.host });
-  console.log(\`🚀 API rodando em http://localhost:\${config.port}\`);
+  console.log(\`API rodando em http://localhost:\${config.port}\`);
+${config.websockets ? '  initSocket(app.server);' : ''}
 }
 
 start().catch((err) => {

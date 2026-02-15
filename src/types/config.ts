@@ -23,6 +23,22 @@ export interface ProjectConfig {
     mercadoPago: boolean;
     abacatePay: boolean;
   };
+  // v1.1 - New SaaS features
+  rbac: boolean;
+  organizations: boolean;
+  stripeBilling: boolean;
+  // v1.2 - Code quality & API
+  zod: boolean;
+  rateLimiting: boolean;
+  logging: boolean;
+  swagger: boolean;
+  // v1.3 - Frontend & DevOps
+  tailwind: boolean;
+  cicd: boolean;
+  // v1.4 - Advanced
+  websockets: boolean;
+  i18n: boolean;
+  // Computed
   projectDir: string;
   usePrisma: boolean;
   useMongoose: boolean;

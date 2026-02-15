@@ -21,11 +21,31 @@ export async function generateReadme(config: ProjectConfig, projectDir: string):
     config.integrations.abacatePay && 'AbacatePay',
   ].filter(Boolean);
 
+  const saasFeatures = [
+    config.rbac && 'RBAC (Roles & Permissions)',
+    config.organizations && 'Organizations/Workspaces',
+    config.stripeBilling && 'Stripe Billing',
+  ].filter(Boolean);
+
+  const apiFeatures = [
+    config.zod && 'Zod Validation',
+    config.rateLimiting && 'Rate Limiting',
+    config.logging && 'Pino Logging',
+    config.swagger && 'Swagger/OpenAPI',
+  ].filter(Boolean);
+
   const infra = [
     config.redis && 'Redis',
     config.smtp && 'SMTP',
     config.minio && 'MinIO',
     config.pm2 && 'PM2',
+    config.websockets && 'WebSockets (Socket.IO)',
+  ].filter(Boolean);
+
+  const extras = [
+    config.tailwind && 'Tailwind CSS',
+    config.cicd && 'CI/CD (GitHub Actions)',
+    config.i18n && 'i18n',
   ].filter(Boolean);
 
   let content = `# ${config.projectName}
@@ -42,9 +62,12 @@ ${config.projectDescription}
 | Backend | ${config.backend} |
 ${config.database !== 'none' ? `| Banco de dados | ${config.database} ${config.usePrisma ? '(Prisma)' : '(Mongoose)'} |` : ''}
 ${authMethods.length > 0 ? `| Autenticacao | ${authMethods.join(', ')} |` : ''}
+${saasFeatures.length > 0 ? `| SaaS | ${saasFeatures.join(', ')} |` : ''}
+${apiFeatures.length > 0 ? `| API | ${apiFeatures.join(', ')} |` : ''}
 ${config.queue !== 'none' ? `| Filas | ${config.queue} |` : ''}
 ${infra.length > 0 ? `| Infraestrutura | ${infra.join(', ')} |` : ''}
 ${integrations.length > 0 ? `| Integracoes | ${integrations.join(', ')} |` : ''}
+${extras.length > 0 ? `| Extras | ${extras.join(', ')} |` : ''}
 | Runtime | ${config.runtime} |
 
 ## Estrutura
@@ -54,7 +77,7 @@ ${config.projectName}/
 ├── apps/
 │   ├── api/                    # Backend ${config.backend}
 │   │   ├── src/
-${config.usePrisma ? '│   │   │   ├── database/        # Prisma service\n' : ''}${config.useMongoose ? '│   │   │   ├── database/        # Mongoose models\n' : ''}${config.hasAnyAuth ? '│   │   │   ├── auth/            # Autenticacao\n' : ''}${config.redis || config.smtp || config.minio ? '│   │   │   ├── infra/           # Redis, Email, Storage\n' : ''}${config.hasAnyQueue ? '│   │   │   ├── queue/           # Workers e jobs\n' : ''}${config.hasAnyIntegration ? '│   │   │   ├── integrations/    # APIs externas\n' : ''}${config.multiTenant ? '│   │   │   ├── tenant/          # Multi-tenant\n' : ''}│   │   │   ├── routes/
+${config.usePrisma ? '│   │   │   ├── database/        # Prisma service\n' : ''}${config.useMongoose ? '│   │   │   ├── database/        # Mongoose models\n' : ''}${config.hasAnyAuth ? '│   │   │   ├── auth/            # Autenticacao\n' : ''}${config.rbac ? '│   │   │   ├── rbac/            # Roles e permissoes (CASL)\n' : ''}${config.organizations ? '│   │   │   ├── organizations/   # Workspaces e convites\n' : ''}${config.stripeBilling ? '│   │   │   ├── billing/         # Stripe planos e assinaturas\n' : ''}${config.redis || config.smtp || config.minio ? '│   │   │   ├── infra/           # Redis, Email, Storage\n' : ''}${config.hasAnyQueue ? '│   │   │   ├── queue/           # Workers e jobs\n' : ''}${config.websockets ? '│   │   │   ├── websockets/      # Socket.IO gateway\n' : ''}${config.hasAnyIntegration ? '│   │   │   ├── integrations/    # APIs externas\n' : ''}${config.multiTenant ? '│   │   │   ├── tenant/          # Multi-tenant\n' : ''}${config.zod ? '│   │   │   ├── common/validation/ # Zod schemas\n' : ''}│   │   │   ├── routes/
 │   │   │   └── config/
 ${config.usePrisma ? '│   │   └── prisma/schema.prisma\n' : ''}│   │   └── .env
 │   └── web/                    # Frontend ${config.frontend}
@@ -182,6 +205,119 @@ await sendMessage('5511999999999', 'Olá!');
     }
   }
 
+  // SaaS Features documentation
+  if (config.rbac || config.organizations || config.stripeBilling) {
+    content += `
+## Features SaaS
+`;
+    if (config.rbac) {
+      content += `
+### RBAC (Roles e Permissoes)
+Sistema de controle de acesso baseado em roles usando CASL.
+- Roles: \`ADMIN\`, \`USER\`, \`OWNER\`
+- Guards/middleware integrados nas rotas
+- Arquivos em \`apps/api/src/rbac/\`
+
+\`\`\`typescript
+// Exemplo: proteger uma rota
+${config.backend === 'nestjs' ? `@UseGuards(RolesGuard)
+@Roles('ADMIN')
+@Get('admin/users')
+findAll() { ... }` : `// Middleware: requireRole('ADMIN')
+router.get('/admin/users', requireRole('ADMIN'), handler);`}
+\`\`\`
+`;
+    }
+    if (config.organizations) {
+      content += `
+### Organizations/Workspaces
+CRUD completo de organizacoes com sistema de convites.
+
+**Endpoints:**
+- \`POST /api/organizations\` - Criar organizacao
+- \`GET /api/organizations\` - Listar organizacoes do usuario
+- \`POST /api/organizations/:id/invite\` - Convidar membro
+- \`POST /api/organizations/invites/:token/accept\` - Aceitar convite
+- \`DELETE /api/organizations/:id/members/:userId\` - Remover membro
+`;
+    }
+    if (config.stripeBilling) {
+      content += `
+### Stripe Billing
+Planos de assinatura com checkout, portal e webhooks.
+
+**Planos configurados:**
+- Free (gratis)
+- Pro ($29/mes)
+- Enterprise ($99/mes)
+
+**Endpoints:**
+- \`POST /api/billing/checkout\` - Criar sessao de checkout
+- \`POST /api/billing/portal\` - Abrir portal do cliente
+- \`POST /api/billing/webhook\` - Webhook do Stripe
+
+Configurar no .env: \`STRIPE_SECRET_KEY\`, \`STRIPE_WEBHOOK_SECRET\`
+`;
+    }
+  }
+
+  // API Quality documentation
+  if (config.zod || config.rateLimiting || config.logging || config.swagger) {
+    content += `
+## API Quality
+`;
+    if (config.zod) {
+      content += `
+### Validacao (Zod)
+Schemas de validacao em \`apps/api/src/common/validation/\`
+\`\`\`typescript
+// Schemas prontos: CreateUserSchema, LoginSchema, PaginationSchema, etc.
+\`\`\`
+`;
+    }
+    if (config.rateLimiting) {
+      content += `
+### Rate Limiting
+Protecao contra abuso configurada globalmente.
+${config.backend === 'nestjs' ? '- Default: 10 req/s (short), 100 req/60s (medium), 1000 req/hora (long)' : '- Default: 100 req/15min por IP'}
+`;
+    }
+    if (config.swagger) {
+      content += `
+### Swagger/OpenAPI
+Documentacao automatica da API em **http://localhost:3001/api/docs**
+`;
+    }
+    if (config.logging) {
+      content += `
+### Logging (Pino)
+Logging estruturado com correlacao de request ID.
+- Formato JSON em producao, pretty-print em desenvolvimento
+`;
+    }
+  }
+
+  // WebSockets documentation
+  if (config.websockets) {
+    content += `
+## WebSockets (Socket.IO)
+
+Comunicacao em tempo real configurada.
+
+\`\`\`typescript
+// Client-side
+import { io } from 'socket.io-client';
+const socket = io('http://localhost:3001');
+
+socket.on('notification', (data) => {
+  console.log('Recebido:', data);
+});
+
+socket.emit('message', { room: 'general', content: 'Hello!' });
+\`\`\`
+`;
+  }
+
   // Environment variables
   content += `
 ## Variaveis de Ambiente
@@ -222,8 +358,12 @@ Edite \`apps/api/.env\` com suas credenciais:
     content += `| \`MINIO_ACCESS_KEY\`, \`MINIO_SECRET_KEY\` | Credenciais MinIO |
 `;
   }
-  if (config.integrations.stripe) {
+  if (config.stripeBilling || config.integrations.stripe) {
     content += `| \`STRIPE_SECRET_KEY\` | Chave secreta do Stripe |
+`;
+  }
+  if (config.stripeBilling) {
+    content += `| \`STRIPE_WEBHOOK_SECRET\` | Secret do webhook Stripe |
 `;
   }
   if (config.integrations.mercadoPago) {

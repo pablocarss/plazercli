@@ -17,6 +17,10 @@ const pkg = JSON.parse(
 export interface CliFlags {
   name?: string;
   yes?: boolean;
+  preset?: string;
+  dryRun?: boolean;
+  saveConfig?: string;
+  config?: string;
 }
 
 export function parseArgs(): CliFlags {
@@ -24,15 +28,23 @@ export function parseArgs(): CliFlags {
 
   program
     .name('plazercli')
-    .description('CLI para gerar projetos fullstack boilerplate')
+    .description('CLI para gerar projetos fullstack SaaS boilerplate')
     .version(pkg.version, '-v, --version')
     .option('-n, --name <name>', 'Nome do projeto')
-    .option('-y, --yes', 'Usar valores padrão (skip prompts)')
+    .option('-y, --yes', 'Usar valores padrao (skip prompts)')
+    .option('-p, --preset <preset>', 'Usar preset (saas-starter, ecommerce, api-platform, realtime-app, minimal)')
+    .option('--dry-run', 'Mostrar o que seria gerado sem criar arquivos')
+    .option('--save-config <path>', 'Salvar configuracao em arquivo JSON')
+    .option('--config <path>', 'Carregar configuracao de arquivo JSON')
     .parse();
 
   const opts = program.opts();
   return {
     name: opts.name,
     yes: opts.yes,
+    preset: opts.preset,
+    dryRun: opts.dryRun,
+    saveConfig: opts.saveConfig,
+    config: opts.config,
   };
 }

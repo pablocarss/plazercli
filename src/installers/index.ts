@@ -19,6 +19,17 @@ import { stripeInstaller } from './integrations/stripe.js';
 import { mercadoPagoInstaller } from './integrations/mercadoPago.js';
 import { abacatePayInstaller } from './integrations/abacatePay.js';
 
+// New v1.1+ installers
+import { zodInstaller } from './api/zod.js';
+import { rateLimitingInstaller } from './api/rateLimiting.js';
+import { loggingInstaller } from './api/logging.js';
+import { swaggerInstaller } from './api/swagger.js';
+import { rbacInstaller } from './saas/rbac.js';
+import { organizationsInstaller } from './saas/organizations.js';
+import { stripeBillingInstaller } from './saas/stripeBilling.js';
+import { websocketsInstaller } from './infra/websockets.js';
+import { i18nInstaller } from './infra/i18n.js';
+
 export function buildInstallerMap(config: ProjectConfig): InstallerMap {
   return {
     // Database (must run before auth since auth may depend on user model)
@@ -54,6 +65,10 @@ export function buildInstallerMap(config: ProjectConfig): InstallerMap {
       inUse: config.pm2,
       installer: pm2Installer,
     },
+    'WebSockets': {
+      inUse: config.websockets,
+      installer: websocketsInstaller,
+    },
 
     // Auth
     'JWT Auth': {
@@ -67,6 +82,44 @@ export function buildInstallerMap(config: ProjectConfig): InstallerMap {
     'Google OAuth': {
       inUse: config.auth.googleOAuth,
       installer: googleOauthInstaller,
+    },
+
+    // SaaS Features
+    'RBAC': {
+      inUse: config.rbac,
+      installer: rbacInstaller,
+    },
+    'Organizations': {
+      inUse: config.organizations,
+      installer: organizationsInstaller,
+    },
+    'Stripe Billing': {
+      inUse: config.stripeBilling,
+      installer: stripeBillingInstaller,
+    },
+
+    // API Quality
+    'Zod Validation': {
+      inUse: config.zod,
+      installer: zodInstaller,
+    },
+    'Rate Limiting': {
+      inUse: config.rateLimiting,
+      installer: rateLimitingInstaller,
+    },
+    'Logging (Pino)': {
+      inUse: config.logging,
+      installer: loggingInstaller,
+    },
+    'Swagger/OpenAPI': {
+      inUse: config.swagger,
+      installer: swaggerInstaller,
+    },
+
+    // i18n
+    'i18n': {
+      inUse: config.i18n,
+      installer: i18nInstaller,
     },
 
     // Queues
@@ -89,7 +142,7 @@ export function buildInstallerMap(config: ProjectConfig): InstallerMap {
       installer: whatsappInstaller,
     },
     'Stripe': {
-      inUse: config.integrations.stripe,
+      inUse: config.integrations.stripe && !config.stripeBilling,
       installer: stripeInstaller,
     },
     'Mercado Pago': {

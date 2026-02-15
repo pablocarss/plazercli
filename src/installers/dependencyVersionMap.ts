@@ -85,4 +85,61 @@ export const dependencyVersionMap = {
   '@types/node': '^22.10.0',
   'tsx': '^4.19.0',
   'pm2': '^5.4.0',
+
+  // ---- NEW: v1.1+ features ----
+
+  // Zod (validation)
+  'zod': '^3.23.0',
+  'nestjs-zod': '^4.0.0',
+
+  // Rate Limiting
+  'express-rate-limit': '^7.4.0',
+  '@fastify/rate-limit': '^10.0.0',
+  '@nestjs/throttler': '^6.0.0',
+
+  // Logging (Pino)
+  'pino': '^9.5.0',
+  'pino-pretty': '^13.0.0',
+  'pino-http': '^10.3.0',
+  'nestjs-pino': '^4.0.0',
+
+  // Swagger / OpenAPI
+  '@nestjs/swagger': '^8.0.0',
+  '@fastify/swagger': '^9.0.0',
+  '@fastify/swagger-ui': '^5.0.0',
+  'swagger-jsdoc': '^6.2.0',
+  '@types/swagger-jsdoc': '^6.0.4',
+  'swagger-ui-express': '^5.0.0',
+  '@types/swagger-ui-express': '^4.1.7',
+
+  // RBAC
+  'casl': '^6.7.0',
+  '@casl/ability': '^6.7.0',
+  '@casl/prisma': '^1.5.0',
+
+  // WebSockets
+  '@nestjs/websockets': '^11.0.0',
+  '@nestjs/platform-socket.io': '^11.0.0',
+  'socket.io': '^4.8.0',
+  'socket.io-client': '^4.8.0',
+
+  // Tailwind CSS
+  'tailwindcss': '^3.4.0',
+  'postcss': '^8.4.0',
+  'autoprefixer': '^10.4.0',
+
+  // ESLint & Prettier
+  'eslint': '^9.15.0',
+  'prettier': '^3.4.0',
+  '@typescript-eslint/eslint-plugin': '^8.0.0',
+  '@typescript-eslint/parser': '^8.0.0',
+
+  // i18n
+  'next-intl': '^3.25.0',
+  'vue-i18n': '^10.0.0',
+  'i18next': '^23.16.0',
+  'react-i18next': '^15.1.0',
+
+  // Stripe Billing (same stripe package, just noting it)
+  // uses 'stripe' above
 } as const;
