@@ -35,6 +35,9 @@ export const navigation: NavSection[] = [
       { title: 'JWT', slug: 'auth-jwt' },
       { title: 'Magic Link', slug: 'auth-magic-link' },
       { title: 'Google OAuth', slug: 'auth-google-oauth' },
+      { title: 'GitHub OAuth', slug: 'auth-github-oauth' },
+      { title: 'Outros OAuth', slug: 'auth-other-oauth' },
+      { title: 'Auth Services', slug: 'auth-services' },
     ],
   },
   {
@@ -52,18 +55,57 @@ export const navigation: NavSection[] = [
       { title: 'Rate Limiting', slug: 'rate-limiting' },
       { title: 'Pino Logging', slug: 'logging' },
       { title: 'Swagger/OpenAPI', slug: 'swagger' },
+      { title: 'tRPC', slug: 'trpc' },
+      { title: 'GraphQL', slug: 'graphql' },
     ],
   },
   {
     title: 'Infraestrutura',
     items: [
       { title: 'Redis', slug: 'redis' },
-      { title: 'SMTP Email', slug: 'smtp' },
-      { title: 'MinIO Storage', slug: 'minio' },
+      { title: 'Email', slug: 'email' },
+      { title: 'Storage', slug: 'storage' },
       { title: 'WebSockets', slug: 'websockets' },
       { title: 'Filas e Jobs', slug: 'queues' },
       { title: 'Multi-tenant', slug: 'multi-tenant' },
       { title: 'PM2', slug: 'pm2' },
+    ],
+  },
+  {
+    title: 'AI & ML',
+    items: [
+      { title: 'Visão Geral', slug: 'ai' },
+      { title: 'OpenAI', slug: 'ai-openai' },
+      { title: 'Anthropic', slug: 'ai-anthropic' },
+    ],
+  },
+  {
+    title: 'Pagamentos',
+    items: [
+      { title: 'Visão Geral', slug: 'payments' },
+      { title: 'Stripe', slug: 'integration-stripe' },
+      { title: 'Mercado Pago', slug: 'integration-mercadopago' },
+      { title: 'Outros Gateways', slug: 'payments-other' },
+    ],
+  },
+  {
+    title: 'Analytics & Monitoring',
+    items: [
+      { title: 'Sentry', slug: 'sentry' },
+      { title: 'Analytics', slug: 'analytics' },
+    ],
+  },
+  {
+    title: 'Search',
+    items: [
+      { title: 'Visão Geral', slug: 'search' },
+    ],
+  },
+  {
+    title: 'Comunicação',
+    items: [
+      { title: 'Visão Geral', slug: 'communication' },
+      { title: 'WhatsApp', slug: 'integration-whatsapp' },
     ],
   },
   {
@@ -72,6 +114,10 @@ export const navigation: NavSection[] = [
       { title: 'Tailwind CSS', slug: 'tailwind' },
       { title: 'CI/CD', slug: 'cicd' },
       { title: 'i18n', slug: 'i18n' },
+      { title: 'Testing', slug: 'testing' },
+      { title: 'Feature Flags', slug: 'feature-flags' },
+      { title: 'CMS', slug: 'cms' },
+      { title: 'BaaS', slug: 'baas' },
     ],
   },
   {
@@ -79,9 +125,6 @@ export const navigation: NavSection[] = [
     items: [
       { title: 'Visão Geral', slug: 'integrations' },
       { title: 'ViaCEP', slug: 'integration-viacep' },
-      { title: 'WhatsApp', slug: 'integration-whatsapp' },
-      { title: 'Stripe', slug: 'integration-stripe' },
-      { title: 'Mercado Pago', slug: 'integration-mercadopago' },
       { title: 'AbacatePay', slug: 'integration-abacatepay' },
     ],
   },

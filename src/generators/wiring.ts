@@ -98,6 +98,17 @@ async function wireNestjs(config: ProjectConfig, apiDir: string): Promise<void> 
     modules.push('EventsModule');
   }
 
+  // v3.0 modules
+  if (config.healthChecks) {
+    imports.push(`import { HealthModule } from './health/health.module';`);
+    modules.push('HealthModule');
+  }
+
+  if (config.nodeCron) {
+    imports.push(`import { CronModule } from './jobs/cron.module';`);
+    modules.push('CronModule');
+  }
+
   const content = `${imports.join('\n')}
 
 @Module({

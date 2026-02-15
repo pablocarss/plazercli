@@ -9,12 +9,15 @@ export function HeroTerminal() {
     { text: '  Banco de dados: PostgreSQL', type: 'prompt', delay: 1.4 },
     { text: '  Frontend: Next.js', type: 'prompt', delay: 1.8 },
     { text: '  Backend: NestJS', type: 'prompt', delay: 2.2 },
-    { text: '  Auth: JWT, Magic Link, Google OAuth', type: 'prompt', delay: 2.6 },
+    { text: '  Auth: JWT, Google OAuth, GitHub, 2FA', type: 'prompt', delay: 2.6 },
     { text: '  SaaS: RBAC, Organizations, Stripe Billing', type: 'prompt', delay: 3.0 },
-    { text: '  API: Zod, Rate Limiting, Pino, Swagger', type: 'prompt', delay: 3.4 },
-    { text: '', type: 'blank', delay: 3.8 },
-    { text: '  Projeto criado com sucesso!', type: 'success', delay: 4.0 },
-    { text: '  Liz AI Agent configurada e pronta!', type: 'success', delay: 4.4 },
+    { text: '  AI: OpenAI, Vercel AI SDK', type: 'prompt', delay: 3.4 },
+    { text: '  Payments: Stripe, Mercado Pago', type: 'prompt', delay: 3.8 },
+    { text: '  Monitoring: Sentry, PostHog', type: 'prompt', delay: 4.2 },
+    { text: '', type: 'blank', delay: 4.6 },
+    { text: '  \u2713 93 modules configurados', type: 'success', delay: 4.8 },
+    { text: '  \u2713 Projeto criado com sucesso!', type: 'success', delay: 5.2 },
+    { text: '  \u2713 Liz AI Agent configurada!', type: 'success', delay: 5.6 },
   ];
 
   return (

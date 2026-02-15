@@ -35,12 +35,21 @@ export const docs: DocPage[] = [
   <li><strong>4 opcoes de frontend:</strong> Next.js, React/Vite, Vue, Angular — todos com Tailwind CSS</li>
   <li><strong>3 opcoes de backend:</strong> NestJS, Express, Fastify — todos com TypeScript strict</li>
   <li><strong>Banco de dados:</strong> PostgreSQL ou MySQL (Prisma ORM) ou MongoDB (Mongoose ODM)</li>
-  <li><strong>Autenticacao:</strong> JWT, Magic Link, Google OAuth — podem coexistir</li>
+  <li><strong>Autenticacao:</strong> 11 OAuth providers (Google, GitHub, Apple, Facebook, Microsoft, LinkedIn, Twitter, Spotify, Discord) + JWT, Magic Link, Clerk, NextAuth, Auth0, Supabase Auth, 2FA/TOTP</li>
   <li><strong>SaaS features:</strong> RBAC com CASL, Organizations/Workspaces, Stripe Billing</li>
-  <li><strong>API quality:</strong> Validacao Zod, Rate Limiting, Logging Pino, Swagger/OpenAPI</li>
-  <li><strong>Infra:</strong> Redis, BullMQ/RabbitMQ, SMTP, MinIO, WebSockets, Docker Compose</li>
-  <li><strong>DevOps:</strong> CI/CD GitHub Actions, Dockerfiles multi-stage, PM2</li>
-  <li><strong>Integracoes:</strong> Stripe, Mercado Pago, AbacatePay, WhatsApp, ViaCEP</li>
+  <li><strong>API quality:</strong> Zod, Rate Limiting, Pino, Swagger, tRPC, GraphQL, Health Checks, Compression</li>
+  <li><strong>Pagamentos:</strong> Stripe, PayPal, Mercado Pago, AbacatePay, Paddle, Lemon Squeezy, PagSeguro, Asaas</li>
+  <li><strong>AI/ML:</strong> OpenAI, Anthropic, Google Gemini, Vercel AI SDK, LangChain</li>
+  <li><strong>Comunicacao:</strong> WhatsApp, Twilio SMS, Telegram, Slack, Discord, Firebase FCM, OneSignal</li>
+  <li><strong>Analytics:</strong> Sentry, Google Analytics, PostHog, Plausible, Mixpanel, Hotjar</li>
+  <li><strong>Search:</strong> Meilisearch, Algolia, Elasticsearch, Typesense</li>
+  <li><strong>Email:</strong> SMTP, Resend, SendGrid, Amazon SES</li>
+  <li><strong>Storage:</strong> MinIO, AWS S3, Cloudflare R2, Cloudinary, UploadThing</li>
+  <li><strong>BaaS:</strong> Supabase, Firebase, Neon DB, Upstash Redis</li>
+  <li><strong>Infra:</strong> Redis, BullMQ/RabbitMQ, Inngest, WebSockets, Docker Compose</li>
+  <li><strong>DevOps:</strong> CI/CD, Docker multi-stage, PM2, Feature Flags (Flagsmith, LaunchDarkly)</li>
+  <li><strong>Testing:</strong> Vitest + Supertest, Playwright E2E</li>
+  <li><strong>CMS:</strong> Strapi, Sanity</li>
 </ul>
 `
       },
@@ -1140,15 +1149,15 @@ services:
   {
     slug: 'auth',
     title: 'Autenticacao',
-    description: 'Visao geral dos 3 metodos de autenticacao e como coexistem.',
+    description: 'Visao geral dos 16+ metodos de autenticacao do PlazerCLI v3.1.',
     sections: [
       {
         content: `
-<p>O PlazerCLI suporta 3 metodos de autenticacao que podem ser habilitados individualmente ou combinados. Todos geram codigo real funcional com as rotas, middlewares/guards e helpers necessarios.</p>
+<p>O PlazerCLI v3.1 suporta <strong>16+ metodos de autenticacao</strong> organizados em 3 categorias: metodos diretos, OAuth providers e auth services. Todos podem ser combinados e geram codigo real funcional.</p>
 `
       },
       {
-        heading: 'Metodos disponiveis',
+        heading: 'Metodos diretos',
         content: `
 <table>
   <thead>
@@ -1158,18 +1167,51 @@ services:
     <tr>
       <td><strong>JWT</strong></td>
       <td>Login tradicional com email/password + Bearer token</td>
-      <td>jsonwebtoken, bcryptjs, passport-jwt (NestJS)</td>
+      <td>jsonwebtoken, bcryptjs, passport-jwt</td>
     </tr>
     <tr>
       <td><strong>Magic Link</strong></td>
       <td>Login sem senha via link por email</td>
-      <td>nanoid (precisa de SMTP configurado)</td>
+      <td>nanoid (precisa de SMTP)</td>
     </tr>
-    <tr>
-      <td><strong>Google OAuth</strong></td>
-      <td>Login com conta Google via OAuth 2.0</td>
-      <td>passport-google-oauth20</td>
-    </tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'OAuth Providers (11)',
+        content: `
+<table>
+  <thead>
+    <tr><th>Provider</th><th>Pacote</th><th>Tag</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Google</strong></td><td>passport-google-oauth20</td><td>v1.0</td></tr>
+    <tr><td><strong>GitHub</strong></td><td>passport-github2</td><td>v3.0</td></tr>
+    <tr><td><strong>Apple</strong></td><td>apple-signin-auth</td><td>v3.0</td></tr>
+    <tr><td><strong>Discord</strong></td><td>passport-discord</td><td>v3.0</td></tr>
+    <tr><td><strong>Facebook</strong></td><td>passport-facebook</td><td>v3.1</td></tr>
+    <tr><td><strong>Microsoft</strong></td><td>passport-azure-ad</td><td>v3.1</td></tr>
+    <tr><td><strong>LinkedIn</strong></td><td>passport-linkedin-oauth2</td><td>v3.1</td></tr>
+    <tr><td><strong>Twitter</strong></td><td>passport-twitter</td><td>v3.1</td></tr>
+    <tr><td><strong>Spotify</strong></td><td>passport-spotify</td><td>v3.1</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Auth Services (5)',
+        content: `
+<table>
+  <thead>
+    <tr><th>Service</th><th>Descricao</th><th>Tag</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Clerk</strong></td><td>Auth completo com UI pronto, popular com Next.js</td><td>v3.0</td></tr>
+    <tr><td><strong>NextAuth/Auth.js</strong></td><td>Auth nativo do Next.js com Prisma adapter</td><td>v3.0</td></tr>
+    <tr><td><strong>Auth0</strong></td><td>Auth enterprise com SSO, MFA e admin console</td><td>v3.1</td></tr>
+    <tr><td><strong>Supabase Auth</strong></td><td>Auth integrado ao Supabase com social login</td><td>v3.1</td></tr>
+    <tr><td><strong>2FA/TOTP</strong></td><td>Autenticacao de dois fatores com QR code</td><td>v3.0</td></tr>
   </tbody>
 </table>
 `
@@ -4058,14 +4100,14 @@ export const i18n = createI18n({
   {
     slug: 'integrations',
     title: 'Integracoes',
-    description: 'Visao geral das 5 integracoes disponiveis no PlazerCLI e como escolhe-las.',
+    description: 'Visao geral das 106+ integracoes disponiveis no PlazerCLI v3.1.',
     sections: [
       {
         content: `
-<p>O PlazerCLI oferece <strong>5 integracoes</strong> prontas que voce pode selecionar durante a geracao do projeto. Cada integracao gera services, controllers, tipagem e variaveis de ambiente automaticamente.</p>
+<p>O PlazerCLI v3.1 oferece <strong>106+ integracoes</strong> organizadas em 15+ categorias. Cada integracao gera services, controllers, tipagem e variaveis de ambiente automaticamente, adaptados ao backend escolhido (NestJS, Express ou Fastify).</p>
 
 <blockquote>
-  <p>As integracoes sao de multipla escolha — voce pode selecionar quantas quiser durante o <code>plazercli</code> interativo ou via flags.</p>
+  <p>Todas as integracoes sao de multipla escolha — selecione quantas quiser no modo interativo ou via presets.</p>
 </blockquote>
 `
       },
@@ -5291,6 +5333,831 @@ docker compose -f docker-compose.prod.yml up -d --build</code></pre>
     <tr><td><code>WHATSAPP_VERIFY_TOKEN</code></td><td>WhatsApp</td><td>Token de verificacao do webhook</td></tr>
   </tbody>
 </table>
+`
+      },
+    ],
+  },
+
+  // ============================================================================
+  // v3.1 — NOVAS PAGINAS
+  // ============================================================================
+
+  // --------------------------------------------------------------------------
+  // GitHub OAuth
+  // --------------------------------------------------------------------------
+  {
+    slug: 'auth-github-oauth',
+    title: 'GitHub OAuth',
+    description: 'Login com conta GitHub via OAuth 2.0.',
+    sections: [
+      {
+        content: `
+<p>O GitHub OAuth permite que usuarios facam login com suas contas GitHub. Muito popular para ferramentas de desenvolvimento e devtools.</p>
+`
+      },
+      {
+        heading: 'Configuracao',
+        content: `
+<p>Crie um OAuth App em <a href="https://github.com/settings/developers" target="_blank">github.com/settings/developers</a> e configure as variaveis:</p>
+<pre><code>GITHUB_CLIENT_ID=your-client-id
+GITHUB_CLIENT_SECRET=your-client-secret
+GITHUB_CALLBACK_URL=http://localhost:3001/api/auth/github/callback</code></pre>
+`
+      },
+      {
+        heading: 'Rotas geradas',
+        content: `
+<table>
+  <thead><tr><th>Rota</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><code>GET /api/auth/github</code></td><td>Redireciona para GitHub</td></tr>
+    <tr><td><code>GET /api/auth/github/callback</code></td><td>Callback apos autenticacao</td></tr>
+  </tbody>
+</table>
+<p>O PlazerCLI gera a strategy do Passport.js, controller/router e middleware de callback automaticamente, adaptado ao backend escolhido.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Outros OAuth
+  // --------------------------------------------------------------------------
+  {
+    slug: 'auth-other-oauth',
+    title: 'Outros OAuth Providers',
+    description: 'Facebook, Microsoft, LinkedIn, Twitter, Spotify, Apple e Discord OAuth.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>11 OAuth providers</strong>. Alem de Google e GitHub, voce pode adicionar:</p>
+`
+      },
+      {
+        heading: 'Providers disponiveis',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Pacote</th><th>Console</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Facebook</strong></td><td>passport-facebook</td><td>developers.facebook.com</td></tr>
+    <tr><td><strong>Microsoft</strong></td><td>passport-azure-ad</td><td>portal.azure.com</td></tr>
+    <tr><td><strong>LinkedIn</strong></td><td>passport-linkedin-oauth2</td><td>linkedin.com/developers</td></tr>
+    <tr><td><strong>Twitter</strong></td><td>passport-twitter</td><td>developer.twitter.com</td></tr>
+    <tr><td><strong>Spotify</strong></td><td>passport-spotify</td><td>developer.spotify.com</td></tr>
+    <tr><td><strong>Apple</strong></td><td>apple-signin-auth</td><td>developer.apple.com</td></tr>
+    <tr><td><strong>Discord</strong></td><td>passport-discord</td><td>discord.com/developers</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Variaveis de ambiente',
+        content: `
+<p>Cada provider gera suas variaveis automaticamente. Exemplo para Facebook:</p>
+<pre><code>FACEBOOK_APP_ID=your-app-id
+FACEBOOK_APP_SECRET=your-app-secret
+FACEBOOK_CALLBACK_URL=http://localhost:3001/api/auth/facebook/callback</code></pre>
+<p>O padrao e o mesmo para todos: <code>PROVIDER_CLIENT_ID</code>, <code>PROVIDER_CLIENT_SECRET</code>, <code>PROVIDER_CALLBACK_URL</code>.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Auth Services
+  // --------------------------------------------------------------------------
+  {
+    slug: 'auth-services',
+    title: 'Auth Services',
+    description: 'Clerk, NextAuth, Auth0 e Supabase Auth — auth services completos.',
+    sections: [
+      {
+        content: `
+<p>Alem dos OAuth providers, o PlazerCLI suporta <strong>auth services</strong> que fornecem uma solucao completa de autenticacao com UI, gestao de usuarios e SSO.</p>
+`
+      },
+      {
+        heading: 'Clerk',
+        content: `
+<p>Auth completo com UI pronto, muito popular com Next.js. Inclui login, registro, perfil e gestao de sessoes.</p>
+<pre><code>CLERK_PUBLISHABLE_KEY=pk_test_xxx
+CLERK_SECRET_KEY=sk_test_xxx</code></pre>
+`
+      },
+      {
+        heading: 'Auth0',
+        content: `
+<p>Auth enterprise com SSO, MFA e admin console. Ideal para aplicacoes B2B.</p>
+<pre><code>AUTH0_DOMAIN=your-tenant.auth0.com
+AUTH0_CLIENT_ID=your-client-id
+AUTH0_CLIENT_SECRET=your-client-secret
+AUTH0_CALLBACK_URL=http://localhost:3001/api/auth/auth0/callback</code></pre>
+`
+      },
+      {
+        heading: 'Supabase Auth',
+        content: `
+<p>Auth integrado ao Supabase com social login, magic link e gestao de usuarios.</p>
+<pre><code>SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key</code></pre>
+`
+      },
+      {
+        heading: 'NextAuth/Auth.js',
+        content: `
+<p>Auth nativo do Next.js com Prisma adapter. Suporta multiplos providers.</p>
+<pre><code>NEXTAUTH_SECRET=your-secret
+NEXTAUTH_URL=http://localhost:3000</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // tRPC
+  // --------------------------------------------------------------------------
+  {
+    slug: 'trpc',
+    title: 'tRPC',
+    description: 'API typesafe end-to-end com tRPC.',
+    sections: [
+      {
+        content: `
+<p>O tRPC permite criar APIs totalmente tipadas de ponta a ponta, eliminando a necessidade de schema sharing manual. O PlazerCLI gera o router tRPC integrado com Next.js.</p>
+`
+      },
+      {
+        heading: 'O que e gerado',
+        content: `
+<ul>
+  <li>tRPC router com procedures de exemplo</li>
+  <li>Integracao com Next.js App Router</li>
+  <li>Client tipado no frontend</li>
+  <li>Middleware de autenticacao (se auth habilitado)</li>
+</ul>
+<pre><code>// apps/api/src/trpc/router.ts
+import { router, publicProcedure, protectedProcedure } from './trpc';
+
+export const appRouter = router({
+  hello: publicProcedure
+    .input(z.object({ name: z.string() }))
+    .query(({ input }) => \`Hello \${input.name}\`),
+
+  getUser: protectedProcedure
+    .query(({ ctx }) => ctx.user),
+});
+
+export type AppRouter = typeof appRouter;</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // GraphQL
+  // --------------------------------------------------------------------------
+  {
+    slug: 'graphql',
+    title: 'GraphQL',
+    description: 'API GraphQL com Apollo Server.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI gera uma API GraphQL completa usando Apollo Server, adaptada ao backend escolhido.</p>
+`
+      },
+      {
+        heading: 'Implementacao por backend',
+        content: `
+<table>
+  <thead><tr><th>Backend</th><th>Abordagem</th><th>Pacotes</th></tr></thead>
+  <tbody>
+    <tr><td><strong>NestJS</strong></td><td>Code-first com @nestjs/graphql</td><td>@nestjs/graphql, @nestjs/apollo, @apollo/server</td></tr>
+    <tr><td><strong>Express</strong></td><td>Schema-first com expressMiddleware</td><td>@apollo/server, graphql</td></tr>
+    <tr><td><strong>Fastify</strong></td><td>Schema-first com plugin</td><td>@apollo/server, graphql</td></tr>
+  </tbody>
+</table>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Email
+  // --------------------------------------------------------------------------
+  {
+    slug: 'email',
+    title: 'Email',
+    description: 'SMTP, Resend, SendGrid e Amazon SES — 4 opcoes de email.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>4 provedores de email</strong>. Voce pode selecionar multiplos e usar conforme a necessidade.</p>
+`
+      },
+      {
+        heading: 'Provedores',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Pacote</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SMTP</strong></td><td>nodemailer</td><td>Qualquer servidor SMTP (Gmail, Outlook, etc.)</td></tr>
+    <tr><td><strong>Resend</strong></td><td>resend</td><td>Email moderno com React Email</td></tr>
+    <tr><td><strong>SendGrid</strong></td><td>@sendgrid/mail</td><td>Email transacional em escala</td></tr>
+    <tr><td><strong>Amazon SES</strong></td><td>@aws-sdk/client-ses</td><td>Alto volume, baixo custo na AWS</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Variaveis de ambiente',
+        content: `
+<pre><code># SMTP
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=user@gmail.com
+SMTP_PASS=app-password
+
+# Resend
+RESEND_API_KEY=re_xxx
+
+# SendGrid
+SENDGRID_API_KEY=SG.xxx
+
+# Amazon SES
+AWS_ACCESS_KEY_ID=xxx
+AWS_SECRET_ACCESS_KEY=xxx
+AWS_REGION=us-east-1</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Storage
+  // --------------------------------------------------------------------------
+  {
+    slug: 'storage',
+    title: 'Storage',
+    description: 'MinIO, AWS S3, Cloudflare R2, Cloudinary e UploadThing.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 oferece <strong>5 opcoes de storage</strong> para upload e gestao de arquivos.</p>
+`
+      },
+      {
+        heading: 'Opcoes',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Tipo</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>MinIO</strong></td><td>S3-compatible (local)</td><td>Desenvolvimento local, auto-hospedado</td></tr>
+    <tr><td><strong>AWS S3</strong></td><td>Object storage</td><td>Producao na AWS</td></tr>
+    <tr><td><strong>Cloudflare R2</strong></td><td>S3-compatible</td><td>Sem taxas de egress</td></tr>
+    <tr><td><strong>Cloudinary</strong></td><td>Media management</td><td>Imagens e videos com transformacoes</td></tr>
+    <tr><td><strong>UploadThing</strong></td><td>Upload service</td><td>Upload simples para Next.js/React</td></tr>
+  </tbody>
+</table>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // AI Overview
+  // --------------------------------------------------------------------------
+  {
+    slug: 'ai',
+    title: 'AI & ML',
+    description: 'Visao geral das 5 integracoes de IA: OpenAI, Anthropic, Gemini, Vercel AI SDK, LangChain.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>5 integracoes de AI/ML</strong> para adicionar inteligencia artificial ao seu SaaS.</p>
+`
+      },
+      {
+        heading: 'Integracoes disponiveis',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Pacote</th><th>Funcionalidades</th></tr></thead>
+  <tbody>
+    <tr><td><strong>OpenAI</strong></td><td>openai</td><td>Chat completions, embeddings, assistants</td></tr>
+    <tr><td><strong>Anthropic</strong></td><td>@anthropic-ai/sdk</td><td>Chat com Claude, completions</td></tr>
+    <tr><td><strong>Google Gemini</strong></td><td>@google/generative-ai</td><td>Content generation, chat</td></tr>
+    <tr><td><strong>Vercel AI SDK</strong></td><td>ai</td><td>SDK unificado, generateText, streamText</td></tr>
+    <tr><td><strong>LangChain</strong></td><td>langchain</td><td>RAG, chains, agents, embeddings</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Variaveis de ambiente',
+        content: `
+<pre><code># OpenAI
+OPENAI_API_KEY=sk-xxx
+
+# Anthropic
+ANTHROPIC_API_KEY=sk-ant-xxx
+
+# Google Gemini
+GOOGLE_AI_API_KEY=xxx</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // AI — OpenAI
+  // --------------------------------------------------------------------------
+  {
+    slug: 'ai-openai',
+    title: 'OpenAI',
+    description: 'Integracao com a API da OpenAI para chat completions e embeddings.',
+    sections: [
+      {
+        content: `
+<p>A integracao OpenAI gera um service completo para interagir com a API da OpenAI, incluindo chat completions, embeddings e assistants.</p>
+`
+      },
+      {
+        heading: 'Service gerado',
+        content: `
+<pre><code>// NestJS — Injectable service
+@Injectable()
+export class OpenAIService {
+  async chat(messages: ChatMessage[]): Promise&lt;string&gt; { ... }
+  async completion(prompt: string): Promise&lt;string&gt; { ... }
+  async embedding(text: string): Promise&lt;number[]&gt; { ... }
+}
+
+// Express/Fastify — Functional exports
+export async function chat(messages) { ... }
+export async function completion(prompt) { ... }
+export async function embedding(text) { ... }</code></pre>
+`
+      },
+      {
+        heading: 'Configuracao',
+        content: `
+<pre><code>OPENAI_API_KEY=sk-xxx</code></pre>
+<p>Obtenha sua chave em <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a>.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // AI — Anthropic
+  // --------------------------------------------------------------------------
+  {
+    slug: 'ai-anthropic',
+    title: 'Anthropic',
+    description: 'Integracao com a API da Anthropic para chat com Claude.',
+    sections: [
+      {
+        content: `
+<p>A integracao Anthropic gera um service para interagir com o Claude, incluindo chat e completions.</p>
+`
+      },
+      {
+        heading: 'Service gerado',
+        content: `
+<pre><code>// NestJS
+@Injectable()
+export class AnthropicService {
+  async chat(messages): Promise&lt;string&gt; { ... }
+  async completion(prompt): Promise&lt;string&gt; { ... }
+}
+
+// Express/Fastify
+export async function chat(messages) { ... }
+export async function completion(prompt) { ... }</code></pre>
+`
+      },
+      {
+        heading: 'Configuracao',
+        content: `
+<pre><code>ANTHROPIC_API_KEY=sk-ant-xxx</code></pre>
+<p>Obtenha sua chave em <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Payments Overview
+  // --------------------------------------------------------------------------
+  {
+    slug: 'payments',
+    title: 'Pagamentos',
+    description: 'Visao geral dos 8 gateways de pagamento suportados.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>8 gateways de pagamento</strong> — internacionais e brasileiros.</p>
+`
+      },
+      {
+        heading: 'Gateways disponiveis',
+        content: `
+<table>
+  <thead><tr><th>Gateway</th><th>Mercado</th><th>Funcionalidades</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Stripe</strong></td><td>Global</td><td>Checkout, PaymentIntent, subscriptions, webhooks</td></tr>
+    <tr><td><strong>PayPal</strong></td><td>Global</td><td>Orders, captures, checkout</td></tr>
+    <tr><td><strong>Paddle</strong></td><td>Global</td><td>Checkout, subscriptions, merchant of record</td></tr>
+    <tr><td><strong>Lemon Squeezy</strong></td><td>Global</td><td>Digital products, subscriptions, checkout</td></tr>
+    <tr><td><strong>Mercado Pago</strong></td><td>LATAM</td><td>Preferences, PIX, checkout</td></tr>
+    <tr><td><strong>AbacatePay</strong></td><td>Brasil</td><td>Pagamentos, PIX</td></tr>
+    <tr><td><strong>PagSeguro</strong></td><td>Brasil</td><td>Checkout, PIX, boleto</td></tr>
+    <tr><td><strong>Asaas</strong></td><td>Brasil</td><td>Cobranças, PIX, boleto, cartao</td></tr>
+  </tbody>
+</table>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Outros Gateways
+  // --------------------------------------------------------------------------
+  {
+    slug: 'payments-other',
+    title: 'Outros Gateways',
+    description: 'PayPal, Paddle, Lemon Squeezy, PagSeguro e Asaas.',
+    sections: [
+      {
+        content: `
+<p>Alem de Stripe, Mercado Pago e AbacatePay (que tem paginas dedicadas), o PlazerCLI v3.1 suporta mais 5 gateways.</p>
+`
+      },
+      {
+        heading: 'PayPal',
+        content: `
+<pre><code>PAYPAL_CLIENT_ID=your-client-id
+PAYPAL_CLIENT_SECRET=your-client-secret
+PAYPAL_MODE=sandbox</code></pre>
+<p>Gera service com <code>createOrder</code>, <code>captureOrder</code> e <code>getOrder</code>.</p>
+`
+      },
+      {
+        heading: 'Paddle',
+        content: `
+<pre><code>PADDLE_API_KEY=your-api-key
+PADDLE_WEBHOOK_SECRET=your-webhook-secret</code></pre>
+<p>Gera service com <code>createCheckout</code>, <code>getSubscription</code> e <code>cancelSubscription</code>.</p>
+`
+      },
+      {
+        heading: 'Lemon Squeezy',
+        content: `
+<pre><code>LEMONSQUEEZY_API_KEY=your-api-key
+LEMONSQUEEZY_STORE_ID=your-store-id</code></pre>
+<p>Gera service com <code>createCheckout</code>, <code>getSubscription</code> e <code>listProducts</code>.</p>
+`
+      },
+      {
+        heading: 'PagSeguro',
+        content: `
+<pre><code>PAGSEGURO_TOKEN=your-token
+PAGSEGURO_EMAIL=your-email</code></pre>
+<p>Gera service com <code>createPayment</code>, <code>getPayment</code> e <code>createPixPayment</code>.</p>
+`
+      },
+      {
+        heading: 'Asaas',
+        content: `
+<pre><code>ASAAS_API_KEY=your-api-key
+ASAAS_ENVIRONMENT=sandbox</code></pre>
+<p>Gera service com <code>createCharge</code>, <code>getCharge</code>, <code>createCustomer</code> e <code>getPixQrCode</code>.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Sentry
+  // --------------------------------------------------------------------------
+  {
+    slug: 'sentry',
+    title: 'Sentry',
+    description: 'Error tracking e performance monitoring com Sentry.',
+    sections: [
+      {
+        content: `
+<p>O Sentry e integrado automaticamente no backend e frontend para capturar erros e monitorar performance.</p>
+`
+      },
+      {
+        heading: 'Configuracao',
+        content: `
+<pre><code>SENTRY_DSN=https://xxx@sentry.io/xxx</code></pre>
+<p>Obtenha o DSN em <a href="https://sentry.io" target="_blank">sentry.io</a>.</p>
+<p>O PlazerCLI configura automaticamente:</p>
+<ul>
+  <li>Error tracking no backend (NestJS/Express/Fastify)</li>
+  <li>Performance monitoring com tracing</li>
+  <li>Source maps para debug</li>
+  <li>Integracao no frontend (se Next.js)</li>
+</ul>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Analytics
+  // --------------------------------------------------------------------------
+  {
+    slug: 'analytics',
+    title: 'Analytics',
+    description: 'Google Analytics, PostHog, Plausible, Mixpanel e Hotjar.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>5 ferramentas de analytics</strong> para entender o comportamento dos usuarios.</p>
+`
+      },
+      {
+        heading: 'Opcoes',
+        content: `
+<table>
+  <thead><tr><th>Tool</th><th>Tipo</th><th>Onde roda</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Google Analytics 4</strong></td><td>Analytics completo</td><td>Frontend</td></tr>
+    <tr><td><strong>PostHog</strong></td><td>Product analytics open-source</td><td>Backend + Frontend</td></tr>
+    <tr><td><strong>Plausible</strong></td><td>Analytics leve, privacy-first</td><td>Frontend</td></tr>
+    <tr><td><strong>Mixpanel</strong></td><td>Event tracking</td><td>Backend</td></tr>
+    <tr><td><strong>Hotjar</strong></td><td>Heatmaps e recordings</td><td>Frontend</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Variaveis de ambiente',
+        content: `
+<pre><code># Google Analytics
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+
+# PostHog
+POSTHOG_API_KEY=phc_xxx
+POSTHOG_HOST=https://app.posthog.com
+
+# Plausible
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN=seusite.com
+
+# Mixpanel
+MIXPANEL_TOKEN=xxx
+
+# Hotjar
+NEXT_PUBLIC_HOTJAR_ID=xxx</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Search
+  // --------------------------------------------------------------------------
+  {
+    slug: 'search',
+    title: 'Search',
+    description: 'Meilisearch, Algolia, Elasticsearch e Typesense.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>4 engines de busca</strong> para adicionar full-text search ao seu projeto.</p>
+`
+      },
+      {
+        heading: 'Engines disponiveis',
+        content: `
+<table>
+  <thead><tr><th>Engine</th><th>Tipo</th><th>Docker</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Meilisearch</strong></td><td>Open-source</td><td>Sim</td><td>Busca rapida, facil setup</td></tr>
+    <tr><td><strong>Algolia</strong></td><td>SaaS</td><td>Nao</td><td>Busca gerenciada, alta performance</td></tr>
+    <tr><td><strong>Elasticsearch</strong></td><td>Open-source</td><td>Sim</td><td>Busca avancada, aggregations</td></tr>
+    <tr><td><strong>Typesense</strong></td><td>Open-source</td><td>Sim</td><td>Alternativa leve ao Algolia</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Variaveis de ambiente',
+        content: `
+<pre><code># Meilisearch
+MEILI_HOST=http://localhost:7700
+MEILI_MASTER_KEY=your-master-key
+
+# Algolia
+ALGOLIA_APP_ID=xxx
+ALGOLIA_API_KEY=xxx
+ALGOLIA_SEARCH_KEY=xxx
+
+# Elasticsearch
+ELASTICSEARCH_NODE=http://localhost:9200
+
+# Typesense
+TYPESENSE_HOST=localhost
+TYPESENSE_PORT=8108
+TYPESENSE_API_KEY=xxx</code></pre>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Communication
+  // --------------------------------------------------------------------------
+  {
+    slug: 'communication',
+    title: 'Comunicacao',
+    description: 'WhatsApp, Twilio SMS, Telegram, Slack, Discord, Firebase FCM, OneSignal.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>7 canais de comunicacao</strong> para enviar mensagens, notificacoes e alertas.</p>
+`
+      },
+      {
+        heading: 'Canais disponiveis',
+        content: `
+<table>
+  <thead><tr><th>Canal</th><th>Tipo</th><th>Pacote</th></tr></thead>
+  <tbody>
+    <tr><td><strong>WhatsApp</strong></td><td>Mensagens</td><td>API Meta WhatsApp Business</td></tr>
+    <tr><td><strong>Twilio SMS</strong></td><td>SMS</td><td>twilio</td></tr>
+    <tr><td><strong>Telegram Bot</strong></td><td>Bot</td><td>telegraf</td></tr>
+    <tr><td><strong>Slack Webhook</strong></td><td>Notificacoes</td><td>@slack/web-api</td></tr>
+    <tr><td><strong>Discord Webhook</strong></td><td>Notificacoes</td><td>discord.js</td></tr>
+    <tr><td><strong>Firebase FCM</strong></td><td>Push</td><td>firebase-admin</td></tr>
+    <tr><td><strong>OneSignal</strong></td><td>Push</td><td>onesignal-node</td></tr>
+  </tbody>
+</table>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Testing
+  // --------------------------------------------------------------------------
+  {
+    slug: 'testing',
+    title: 'Testing',
+    description: 'Vitest + Supertest para unit/integration e Playwright para E2E.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>2 frameworks de teste</strong> para garantir a qualidade do seu codigo.</p>
+`
+      },
+      {
+        heading: 'Vitest + Supertest',
+        content: `
+<p>Testes unitarios e de integracao HTTP com configuracao pronta.</p>
+<pre><code>// apps/api/tests/health.spec.ts
+import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import { app } from '../src/app';
+
+describe('Health Check', () => {
+  it('GET /api/health should return 200', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(200);
+  });
+});</code></pre>
+<p>Script: <code>pnpm test</code></p>
+`
+      },
+      {
+        heading: 'Playwright',
+        content: `
+<p>Testes end-to-end com Playwright. Gera config e teste de exemplo.</p>
+<pre><code>// e2e/home.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('homepage loads', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/./);
+});</code></pre>
+<p>Script: <code>pnpm test:e2e</code></p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // Feature Flags
+  // --------------------------------------------------------------------------
+  {
+    slug: 'feature-flags',
+    title: 'Feature Flags',
+    description: 'Flagsmith e LaunchDarkly para deploy seguro com feature toggles.',
+    sections: [
+      {
+        content: `
+<p>Feature flags permitem ativar/desativar funcionalidades em producao sem deploy. O PlazerCLI suporta 2 provedores.</p>
+`
+      },
+      {
+        heading: 'Flagsmith',
+        content: `
+<pre><code>FLAGSMITH_ENVIRONMENT_KEY=your-key</code></pre>
+<p>Gera service com <code>isEnabled(feature)</code>, <code>getValue(feature)</code> e <code>getIdentityFlags(identity)</code>. Open-source e self-hostable.</p>
+`
+      },
+      {
+        heading: 'LaunchDarkly',
+        content: `
+<pre><code>LAUNCHDARKLY_SDK_KEY=your-sdk-key</code></pre>
+<p>Gera service com <code>getFlag(key, user)</code> e <code>getAllFlags(user)</code>. Enterprise-grade.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // CMS
+  // --------------------------------------------------------------------------
+  {
+    slug: 'cms',
+    title: 'CMS',
+    description: 'Strapi e Sanity para gestao de conteudo.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>2 headless CMS</strong> para gestao de conteudo.</p>
+`
+      },
+      {
+        heading: 'Strapi',
+        content: `
+<pre><code>STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=your-api-token</code></pre>
+<p>Gera service com <code>find</code>, <code>findOne</code>, <code>create</code>, <code>update</code> e <code>delete</code> para interagir com a REST API do Strapi.</p>
+`
+      },
+      {
+        heading: 'Sanity',
+        content: `
+<pre><code>SANITY_PROJECT_ID=your-project-id
+SANITY_DATASET=production
+SANITY_API_TOKEN=your-token</code></pre>
+<p>Gera service com queries GROQ, <code>create</code>, <code>update</code> e <code>delete</code> usando o <code>@sanity/client</code>.</p>
+`
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------------
+  // BaaS
+  // --------------------------------------------------------------------------
+  {
+    slug: 'baas',
+    title: 'BaaS',
+    description: 'Supabase, Firebase, Neon DB e Upstash Redis.',
+    sections: [
+      {
+        content: `
+<p>O PlazerCLI v3.1 suporta <strong>4 Backend-as-a-Service</strong> para complementar ou substituir a infraestrutura local.</p>
+`
+      },
+      {
+        heading: 'Supabase',
+        content: `
+<p>Client completo com storage, database e auth. Gera client no backend e frontend.</p>
+<pre><code>SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key</code></pre>
+`
+      },
+      {
+        heading: 'Firebase',
+        content: `
+<p>Firebase Admin SDK com Auth, Firestore, Storage e Messaging. Gera client no backend e frontend.</p>
+<pre><code>FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_CLIENT_EMAIL=your-email
+FIREBASE_PRIVATE_KEY="your-key"</code></pre>
+`
+      },
+      {
+        heading: 'Neon DB',
+        content: `
+<p>PostgreSQL serverless da Neon. Ideal para edge functions e serverless.</p>
+<pre><code>NEON_DATABASE_URL=postgres://user:pass@ep-xxx.neon.tech/dbname</code></pre>
+`
+      },
+      {
+        heading: 'Upstash Redis',
+        content: `
+<p>Redis serverless via REST API. Ideal para edge e serverless.</p>
+<pre><code>UPSTASH_REDIS_REST_URL=https://your-endpoint.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your-token</code></pre>
 `
       },
     ],

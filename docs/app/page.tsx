@@ -10,9 +10,9 @@ const stats = [
   { value: '4', label: 'Frontends' },
   { value: '3', label: 'Backends' },
   { value: '3', label: 'Databases' },
-  { value: '24', label: 'Features' },
-  { value: '6', label: 'Presets' },
-  { value: '5', label: 'Integrações' },
+  { value: '93', label: 'Installers' },
+  { value: '12', label: 'Presets' },
+  { value: '106+', label: 'Integrações' },
 ];
 
 export default function HomePage() {
@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/5 border border-accent/10 text-sm text-accent mb-8">
             <Sparkles className="w-3.5 h-3.5" />
-            PlazerCLI v2.0 — Agora com SaaS features, presets e Liz AI
+            PlazerCLI v3.1 — 106+ integrações · 12 presets · Liz AI Agent
           </div>
 
           <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight mb-6 leading-[1.1]">
@@ -37,7 +37,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            CLI que gera projetos fullstack completos com autenticação, billing, RBAC, filas, integrações e mais.
+            CLI que gera projetos fullstack SaaS prontos para produção com 106+ integrações. Autenticação, billing, RBAC, AI, pagamentos, analytics e muito mais.
             Responda as perguntas e a <strong className="text-white">Liz</strong> monta tudo pra você.
           </p>
 
@@ -125,7 +125,7 @@ export default function HomePage() {
             {
               icon: Terminal,
               title: 'Modo Interativo',
-              desc: 'Responda as 18 perguntas e customize tudo.',
+              desc: 'Responda as 31 perguntas e customize tudo.',
               cmd: 'npx plazercli',
             },
             {

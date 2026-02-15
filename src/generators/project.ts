@@ -158,6 +158,14 @@ function printNextSteps(config: ProjectConfig, depsInstalled = true): void {
     config.auth.jwt && 'JWT',
     config.auth.magicLink && 'Magic Link',
     config.auth.googleOAuth && 'Google OAuth',
+    config.auth.githubOAuth && 'GitHub OAuth',
+    config.auth.appleSignIn && 'Apple Sign-In',
+    config.auth.discordOAuth && 'Discord OAuth',
+    config.auth.facebookOAuth && 'Facebook OAuth',
+    config.auth.microsoftOAuth && 'Microsoft OAuth',
+    config.auth.linkedinOAuth && 'LinkedIn OAuth',
+    config.auth.twitterOAuth && 'Twitter OAuth',
+    config.auth.spotifyOAuth && 'Spotify OAuth',
   ].filter(Boolean);
 
   const integrations = Object.entries(config.integrations)
@@ -233,6 +241,121 @@ function printNextSteps(config: ProjectConfig, depsInstalled = true): void {
   }
   if (config.pm2) {
     console.log(chalk.green('  + ') + chalk.white(`PM2 com cluster mode`));
+  }
+  if (config.clerk) {
+    console.log(chalk.green('  + ') + chalk.white(`Clerk auth com UI pronto`));
+  }
+  if (config.nextAuth) {
+    console.log(chalk.green('  + ') + chalk.white(`NextAuth/Auth.js configurado`));
+  }
+  if (config.resend) {
+    console.log(chalk.green('  + ') + chalk.white(`Resend email service`));
+  }
+  if (config.awsS3) {
+    console.log(chalk.green('  + ') + chalk.white(`AWS S3 storage`));
+  }
+  if (config.cloudflareR2) {
+    console.log(chalk.green('  + ') + chalk.white(`Cloudflare R2 storage`));
+  }
+  if (config.sentry) {
+    console.log(chalk.green('  + ') + chalk.white(`Sentry error tracking`));
+  }
+  if (config.googleAnalytics) {
+    console.log(chalk.green('  + ') + chalk.white(`Google Analytics 4`));
+  }
+  if (config.trpc) {
+    console.log(chalk.green('  + ') + chalk.white(`tRPC (API typesafe end-to-end)`));
+  }
+  if (config.totp) {
+    console.log(chalk.green('  + ') + chalk.white(`2FA/TOTP com QR code`));
+  }
+  if (config.vitest) {
+    console.log(chalk.green('  + ') + chalk.white(`Vitest + Supertest para testes`));
+  }
+  if (config.meilisearch) {
+    console.log(chalk.green('  + ') + chalk.white(`Meilisearch busca full-text`));
+  }
+  if (config.nodeCron) {
+    console.log(chalk.green('  + ') + chalk.white(`Cron jobs com node-cron`));
+  }
+  if (config.pdfkit) {
+    console.log(chalk.green('  + ') + chalk.white(`PDFKit para gerar PDFs`));
+  }
+  if (config.healthChecks) {
+    console.log(chalk.green('  + ') + chalk.white(`Health Checks em /api/health`));
+  }
+  // v3.1 features
+  if (config.auth0) {
+    console.log(chalk.green('  + ') + chalk.white(`Auth0 enterprise auth`));
+  }
+  if (config.supabaseAuth) {
+    console.log(chalk.green('  + ') + chalk.white(`Supabase Auth`));
+  }
+  if (config.sendgrid) {
+    console.log(chalk.green('  + ') + chalk.white(`SendGrid email`));
+  }
+  if (config.amazonSes) {
+    console.log(chalk.green('  + ') + chalk.white(`Amazon SES email`));
+  }
+  if (config.posthog) {
+    console.log(chalk.green('  + ') + chalk.white(`PostHog product analytics`));
+  }
+  if (config.plausible) {
+    console.log(chalk.green('  + ') + chalk.white(`Plausible privacy-first analytics`));
+  }
+  if (config.mixpanel) {
+    console.log(chalk.green('  + ') + chalk.white(`Mixpanel event analytics`));
+  }
+  if (config.graphql) {
+    console.log(chalk.green('  + ') + chalk.white(`GraphQL (Apollo Server)`));
+  }
+  if (config.compression) {
+    console.log(chalk.green('  + ') + chalk.white(`Compression (gzip/brotli)`));
+  }
+  if (config.recaptcha) {
+    console.log(chalk.green('  + ') + chalk.white(`reCAPTCHA protecao contra bots`));
+  }
+  if (config.playwright) {
+    console.log(chalk.green('  + ') + chalk.white(`Playwright E2E tests`));
+  }
+  if (config.algolia) {
+    console.log(chalk.green('  + ') + chalk.white(`Algolia search`));
+  }
+  if (config.elasticsearch) {
+    console.log(chalk.green('  + ') + chalk.white(`Elasticsearch`));
+  }
+  if (config.typesense) {
+    console.log(chalk.green('  + ') + chalk.white(`Typesense search`));
+  }
+  if (config.inngest) {
+    console.log(chalk.green('  + ') + chalk.white(`Inngest background jobs`));
+  }
+  if (config.puppeteer) {
+    console.log(chalk.green('  + ') + chalk.white(`Puppeteer PDF/screenshots`));
+  }
+  if (config.strapi) {
+    console.log(chalk.green('  + ') + chalk.white(`Strapi CMS integration`));
+  }
+  if (config.sanity) {
+    console.log(chalk.green('  + ') + chalk.white(`Sanity CMS integration`));
+  }
+  if (config.supabase) {
+    console.log(chalk.green('  + ') + chalk.white(`Supabase BaaS`));
+  }
+  if (config.firebase) {
+    console.log(chalk.green('  + ') + chalk.white(`Firebase BaaS`));
+  }
+  if (config.neonDb) {
+    console.log(chalk.green('  + ') + chalk.white(`Neon DB serverless`));
+  }
+  if (config.upstashRedis) {
+    console.log(chalk.green('  + ') + chalk.white(`Upstash Redis serverless`));
+  }
+  if (config.flagsmith) {
+    console.log(chalk.green('  + ') + chalk.white(`Flagsmith feature flags`));
+  }
+  if (config.launchDarkly) {
+    console.log(chalk.green('  + ') + chalk.white(`LaunchDarkly feature flags`));
   }
   if (integrations.length > 0) {
     console.log(chalk.green('  + ') + chalk.white(`Integracoes: ${chalk.cyan(integrations.join(', '))}`));
