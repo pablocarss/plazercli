@@ -4100,7 +4100,7 @@ export const i18n = createI18n({
   {
     slug: 'integrations',
     title: 'Integracoes',
-    description: 'Visao geral das 106+ integracoes disponiveis no PlazerCLI v3.1.',
+    description: 'Catalogo completo das 106+ integracoes disponiveis no PlazerCLI v3.1.',
     sections: [
       {
         content: `
@@ -4112,36 +4112,224 @@ export const i18n = createI18n({
 `
       },
       {
-        heading: 'Integracoes disponiveis',
+        heading: 'Autenticacao (16 opcoes)',
+        content: `
+<p><strong>11 OAuth Providers:</strong></p>
+<table>
+  <thead><tr><th>Provider</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Google OAuth</strong></td><td>Login com conta Google via Passport.js</td></tr>
+    <tr><td><strong>GitHub OAuth</strong></td><td>Login com conta GitHub, ideal para dev tools</td></tr>
+    <tr><td><strong>Apple Sign-In</strong></td><td>Verificacao de identity tokens Apple</td></tr>
+    <tr><td><strong>Discord OAuth</strong></td><td>Login com Discord, popular em comunidades</td></tr>
+    <tr><td><strong>Facebook OAuth</strong></td><td>Login com Facebook, profileFields completos</td></tr>
+    <tr><td><strong>Microsoft OAuth</strong></td><td>Login com Azure AD, OIDC strategy</td></tr>
+    <tr><td><strong>LinkedIn OAuth</strong></td><td>Login profissional com OpenID Connect</td></tr>
+    <tr><td><strong>Twitter OAuth</strong></td><td>Login com Twitter/X</td></tr>
+    <tr><td><strong>Spotify OAuth</strong></td><td>Login com Spotify, acesso a playlists</td></tr>
+    <tr><td><strong>Auth0</strong></td><td>Auth enterprise com SSO, MFA e admin console</td></tr>
+    <tr><td><strong>Supabase Auth</strong></td><td>Auth integrado ao Supabase com social login</td></tr>
+  </tbody>
+</table>
+
+<p><strong>5 Auth Services:</strong></p>
+<table>
+  <thead><tr><th>Service</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><strong>JWT</strong></td><td>Login/register com bcrypt, guards/middleware, strategy</td></tr>
+    <tr><td><strong>Magic Link</strong></td><td>Login sem senha via email com token seguro</td></tr>
+    <tr><td><strong>Clerk</strong></td><td>Auth completo com UI pronto, popular com Next.js</td></tr>
+    <tr><td><strong>NextAuth/Auth.js</strong></td><td>Auth nativo do Next.js com Prisma adapter</td></tr>
+    <tr><td><strong>2FA/TOTP</strong></td><td>Autenticacao de dois fatores com QR code</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Pagamentos (8 gateways)',
         content: `
 <table>
-  <thead><tr><th>Integracao</th><th>Descricao</th><th>Flag</th></tr></thead>
+  <thead><tr><th>Gateway</th><th>Mercado</th><th>Funcionalidades</th></tr></thead>
   <tbody>
-    <tr>
-      <td><strong>ViaCEP</strong></td>
-      <td>Consulta de enderecos brasileiros por CEP</td>
-      <td><code>--integrations viacep</code></td>
-    </tr>
-    <tr>
-      <td><strong>WhatsApp</strong></td>
-      <td>Envio de mensagens via Meta WhatsApp Business API</td>
-      <td><code>--integrations whatsapp</code></td>
-    </tr>
-    <tr>
-      <td><strong>Stripe</strong></td>
-      <td>Pagamentos com Checkout e PaymentIntent</td>
-      <td><code>--integrations stripe</code></td>
-    </tr>
-    <tr>
-      <td><strong>Mercado Pago</strong></td>
-      <td>Pagamentos com Preferences e PIX</td>
-      <td><code>--integrations mercadopago</code></td>
-    </tr>
-    <tr>
-      <td><strong>AbacatePay</strong></td>
-      <td>Pagamentos e PIX (gateway brasileiro)</td>
-      <td><code>--integrations abacatepay</code></td>
-    </tr>
+    <tr><td><strong>Stripe</strong></td><td>Global</td><td>Checkout, PaymentIntent, subscriptions, webhooks</td></tr>
+    <tr><td><strong>PayPal</strong></td><td>Global</td><td>Orders, captures, checkout</td></tr>
+    <tr><td><strong>Paddle</strong></td><td>Global</td><td>Checkout, subscriptions, merchant of record</td></tr>
+    <tr><td><strong>Lemon Squeezy</strong></td><td>Global</td><td>Digital products, subscriptions, checkout</td></tr>
+    <tr><td><strong>Mercado Pago</strong></td><td>LATAM</td><td>Preferences, PIX, checkout</td></tr>
+    <tr><td><strong>AbacatePay</strong></td><td>Brasil</td><td>Pagamentos, PIX</td></tr>
+    <tr><td><strong>PagSeguro</strong></td><td>Brasil</td><td>Checkout, PIX, boleto</td></tr>
+    <tr><td><strong>Asaas</strong></td><td>Brasil</td><td>Cobrancas, PIX, boleto, cartao</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'AI & Machine Learning (5 integracoes)',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Pacote</th><th>Funcionalidades</th></tr></thead>
+  <tbody>
+    <tr><td><strong>OpenAI</strong></td><td>openai</td><td>Chat completions, embeddings, assistants</td></tr>
+    <tr><td><strong>Anthropic</strong></td><td>@anthropic-ai/sdk</td><td>Chat com Claude, completions</td></tr>
+    <tr><td><strong>Google Gemini</strong></td><td>@google/generative-ai</td><td>Content generation, chat</td></tr>
+    <tr><td><strong>Vercel AI SDK</strong></td><td>ai</td><td>SDK unificado, generateText, streamText</td></tr>
+    <tr><td><strong>LangChain</strong></td><td>langchain</td><td>RAG, chains, agents, embeddings</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Comunicacao (7 canais)',
+        content: `
+<table>
+  <thead><tr><th>Canal</th><th>Tipo</th><th>Pacote</th></tr></thead>
+  <tbody>
+    <tr><td><strong>WhatsApp</strong></td><td>Mensagens</td><td>Meta WhatsApp Business API</td></tr>
+    <tr><td><strong>Twilio SMS</strong></td><td>SMS</td><td>twilio</td></tr>
+    <tr><td><strong>Telegram Bot</strong></td><td>Bot</td><td>telegraf</td></tr>
+    <tr><td><strong>Slack Webhook</strong></td><td>Notificacoes</td><td>@slack/web-api</td></tr>
+    <tr><td><strong>Discord Webhook</strong></td><td>Notificacoes</td><td>discord.js</td></tr>
+    <tr><td><strong>Firebase FCM</strong></td><td>Push</td><td>firebase-admin</td></tr>
+    <tr><td><strong>OneSignal</strong></td><td>Push</td><td>onesignal-node</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Email (4 provedores)',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Pacote</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SMTP</strong></td><td>nodemailer</td><td>Qualquer servidor SMTP (Gmail, Outlook)</td></tr>
+    <tr><td><strong>Resend</strong></td><td>resend</td><td>Email moderno com React Email</td></tr>
+    <tr><td><strong>SendGrid</strong></td><td>@sendgrid/mail</td><td>Email transacional em escala</td></tr>
+    <tr><td><strong>Amazon SES</strong></td><td>@aws-sdk/client-ses</td><td>Alto volume, baixo custo na AWS</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Storage (5 opcoes)',
+        content: `
+<table>
+  <thead><tr><th>Provider</th><th>Tipo</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>MinIO</strong></td><td>S3-compatible (local)</td><td>Desenvolvimento local, auto-hospedado</td></tr>
+    <tr><td><strong>AWS S3</strong></td><td>Object storage</td><td>Producao na AWS</td></tr>
+    <tr><td><strong>Cloudflare R2</strong></td><td>S3-compatible</td><td>Sem taxas de egress</td></tr>
+    <tr><td><strong>Cloudinary</strong></td><td>Media management</td><td>Imagens e videos com transformacoes</td></tr>
+    <tr><td><strong>UploadThing</strong></td><td>Upload service</td><td>Upload simples para Next.js/React</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Analytics & Monitoring (6 ferramentas)',
+        content: `
+<table>
+  <thead><tr><th>Ferramenta</th><th>Tipo</th><th>Onde roda</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Sentry</strong></td><td>Error tracking + performance</td><td>Backend + Frontend</td></tr>
+    <tr><td><strong>Google Analytics 4</strong></td><td>Analytics completo</td><td>Frontend</td></tr>
+    <tr><td><strong>PostHog</strong></td><td>Product analytics open-source</td><td>Backend + Frontend</td></tr>
+    <tr><td><strong>Plausible</strong></td><td>Analytics leve, privacy-first</td><td>Frontend</td></tr>
+    <tr><td><strong>Mixpanel</strong></td><td>Event tracking</td><td>Backend</td></tr>
+    <tr><td><strong>Hotjar</strong></td><td>Heatmaps e recordings</td><td>Frontend</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Search (4 engines)',
+        content: `
+<table>
+  <thead><tr><th>Engine</th><th>Tipo</th><th>Docker</th><th>Ideal para</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Meilisearch</strong></td><td>Open-source</td><td>Sim</td><td>Busca rapida, facil setup</td></tr>
+    <tr><td><strong>Algolia</strong></td><td>SaaS</td><td>Nao</td><td>Busca gerenciada, alta performance</td></tr>
+    <tr><td><strong>Elasticsearch</strong></td><td>Open-source</td><td>Sim</td><td>Busca avancada, aggregations</td></tr>
+    <tr><td><strong>Typesense</strong></td><td>Open-source</td><td>Sim</td><td>Alternativa leve ao Algolia</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'BaaS (4 plataformas)',
+        content: `
+<table>
+  <thead><tr><th>Plataforma</th><th>Funcionalidades</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Supabase</strong></td><td>Database, Auth, Storage, Realtime</td></tr>
+    <tr><td><strong>Firebase</strong></td><td>Auth, Firestore, Storage, Messaging</td></tr>
+    <tr><td><strong>Neon DB</strong></td><td>PostgreSQL serverless para edge/serverless</td></tr>
+    <tr><td><strong>Upstash Redis</strong></td><td>Redis serverless via REST API</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'API Quality (8 ferramentas)',
+        content: `
+<table>
+  <thead><tr><th>Ferramenta</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Zod Validation</strong></td><td>Validacao de schemas end-to-end</td></tr>
+    <tr><td><strong>Rate Limiting</strong></td><td>Protecao contra abuso com limites por IP/usuario</td></tr>
+    <tr><td><strong>Pino Logging</strong></td><td>Logs estruturados de alta performance</td></tr>
+    <tr><td><strong>Swagger/OpenAPI</strong></td><td>Documentacao automatica de API</td></tr>
+    <tr><td><strong>tRPC</strong></td><td>API typesafe end-to-end</td></tr>
+    <tr><td><strong>GraphQL</strong></td><td>API GraphQL com Apollo Server</td></tr>
+    <tr><td><strong>Health Checks</strong></td><td>Endpoints de saude para monitoramento</td></tr>
+    <tr><td><strong>Compression</strong></td><td>Compressao gzip/brotli de respostas</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Infraestrutura (7 modulos)',
+        content: `
+<table>
+  <thead><tr><th>Modulo</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Redis</strong></td><td>Cache, sessoes e pub/sub com ioredis</td></tr>
+    <tr><td><strong>WebSockets</strong></td><td>Comunicacao real-time com Socket.IO e rooms</td></tr>
+    <tr><td><strong>Filas e Jobs</strong></td><td>BullMQ, RabbitMQ, Inngest, node-cron</td></tr>
+    <tr><td><strong>Multi-tenant</strong></td><td>Isolamento por tenant com middleware e schema</td></tr>
+    <tr><td><strong>PM2 Deploy</strong></td><td>Zero-downtime com cluster mode</td></tr>
+    <tr><td><strong>Docker Compose</strong></td><td>Orquestracao completa de servicos</td></tr>
+    <tr><td><strong>CI/CD</strong></td><td>GitHub Actions para lint, build e deploy</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'SaaS Features (3 modulos)',
+        content: `
+<table>
+  <thead><tr><th>Feature</th><th>Descricao</th></tr></thead>
+  <tbody>
+    <tr><td><strong>RBAC</strong></td><td>Controle de acesso por roles (Admin, User, Owner) com CASL</td></tr>
+    <tr><td><strong>Organizations</strong></td><td>Workspaces com convites, membros e isolamento</td></tr>
+    <tr><td><strong>Stripe Billing</strong></td><td>Planos Free/Pro/Enterprise, checkout, portal, webhooks</td></tr>
+  </tbody>
+</table>
+`
+      },
+      {
+        heading: 'Extras',
+        content: `
+<table>
+  <thead><tr><th>Categoria</th><th>Opcoes</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Feature Flags</strong></td><td>Flagsmith, LaunchDarkly</td></tr>
+    <tr><td><strong>CMS</strong></td><td>Strapi, Sanity</td></tr>
+    <tr><td><strong>Testing</strong></td><td>Vitest + Supertest, Playwright E2E</td></tr>
+    <tr><td><strong>Security</strong></td><td>reCAPTCHA, 2FA/TOTP</td></tr>
+    <tr><td><strong>i18n</strong></td><td>Internacionalizacao pt-BR e en</td></tr>
+    <tr><td><strong>Tailwind CSS</strong></td><td>Paginas SaaS prontas (landing, login, dashboard)</td></tr>
+    <tr><td><strong>Integracao ViaCEP</strong></td><td>Consulta de enderecos brasileiros por CEP</td></tr>
+    <tr><td><strong>Google Maps</strong></td><td>Geocoding, directions, places</td></tr>
   </tbody>
 </table>
 `
@@ -4149,63 +4337,43 @@ export const i18n = createI18n({
       {
         heading: 'Selecionando via CLI',
         content: `
-<pre><code># Uma integracao
-plazercli --integrations stripe
+<pre><code># Modo interativo — 31 perguntas em 8 steps
+npx plazercli
 
-# Multiplas integracoes (separadas por virgula)
-plazercli --integrations stripe,viacep,whatsapp
+# Preset rapido com integracoes pre-selecionadas
+npx plazercli --preset saas-pro
 
-# No modo interativo, use a seta e espaco para selecionar
-plazercli
-# ? Quais integracoes deseja?
-#   [x] ViaCEP
-#   [ ] WhatsApp
-#   [x] Stripe
-#   [ ] Mercado Pago
-#   [ ] AbacatePay</code></pre>
+# Flags especificas
+npx plazercli --auth google-oauth,github-oauth,jwt \\
+  --payments stripe,mercadopago \\
+  --ai openai,anthropic \\
+  --email resend,sendgrid \\
+  --storage s3,cloudinary \\
+  --analytics posthog,sentry \\
+  --search meilisearch \\
+  --communication whatsapp,telegram</code></pre>
 `
       },
       {
         heading: 'Estrutura gerada',
         content: `
-<p>Cada integracao gera a seguinte estrutura:</p>
+<p>Cada integracao gera services, controllers e tipagem organizados por modulo:</p>
 
-<pre><code>apps/api/src/integrations/
-  ├── stripe/
-  │   ├── stripe.service.ts      # Service com metodos da API
-  │   ├── stripe.controller.ts   # Rotas/endpoints
-  │   ├── stripe.webhook.ts      # Handler de webhooks
-  │   └── stripe.types.ts        # Tipagem TypeScript
-  ├── viacep/
-  │   ├── viacep.service.ts
-  │   └── viacep.controller.ts
-  └── whatsapp/
-      ├── whatsapp.service.ts
-      └── whatsapp.controller.ts</code></pre>
-`
-      },
-      {
-        heading: 'Diferenca entre Stripe Integration e Stripe Billing',
-        content: `
-<p>O PlazerCLI tem duas features relacionadas ao Stripe que servem propositos diferentes:</p>
-
-<table>
-  <thead><tr><th>Feature</th><th>Proposito</th><th>Onde habilitar</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><strong>Stripe Billing</strong> (SaaS)</td>
-      <td>Assinaturas recorrentes, planos, portais de cliente</td>
-      <td>Feature SaaS: <code>--billing stripe</code></td>
-    </tr>
-    <tr>
-      <td><strong>Stripe Integration</strong></td>
-      <td>Pagamentos avulsos, Checkout Sessions, PaymentIntents</td>
-      <td>Integracao: <code>--integrations stripe</code></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Voce pode habilitar ambas no mesmo projeto — elas nao conflitam.</p>
+<pre><code>apps/api/src/
+  ├── auth/          # JWT, OAuth, Magic Link, Clerk, NextAuth, 2FA
+  ├── payments/      # Stripe, PayPal, Mercado Pago, Paddle, etc.
+  ├── ai/            # OpenAI, Anthropic, Gemini, Vercel AI, LangChain
+  ├── communication/ # WhatsApp, Twilio, Telegram, Slack, Discord, FCM
+  ├── email/         # SMTP, Resend, SendGrid, Amazon SES
+  ├── storage/       # MinIO, S3, R2, Cloudinary, UploadThing
+  ├── search/        # Meilisearch, Algolia, Elasticsearch, Typesense
+  ├── analytics/     # Sentry, PostHog, Mixpanel
+  ├── integrations/  # ViaCEP, Google Maps, etc.
+  ├── baas/          # Supabase, Firebase, Neon, Upstash
+  ├── cms/           # Strapi, Sanity
+  ├── feature-flags/ # Flagsmith, LaunchDarkly
+  ├── queues/        # BullMQ, RabbitMQ, Inngest, node-cron
+  └── ...</code></pre>
 `
       },
     ],

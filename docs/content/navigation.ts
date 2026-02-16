@@ -121,9 +121,9 @@ export const navigation: NavSection[] = [
     ],
   },
   {
-    title: 'Integrações',
+    title: 'Todas as Integrações',
     items: [
-      { title: 'Visão Geral', slug: 'integrations' },
+      { title: 'Catálogo (106+)', slug: 'integrations' },
       { title: 'ViaCEP', slug: 'integration-viacep' },
       { title: 'AbacatePay', slug: 'integration-abacatepay' },
     ],
